@@ -1,0 +1,19 @@
+# Environment variables
+.env
+backend/.env
+**/.env
+
+# Python & Vector Store
+backend/venv/
+backend/chroma_db/
+backend/data/enquiries.json
+**/__pycache__/
+*.py[cod]
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# Large raw PDF (knowledge/rehax_knowledge_base.json remains tracked)
+knowledge/rehax_product_catalogue.pdf

@@ -1,0 +1,1596 @@
+{
+  "schema_version": "1.0.0",
+  "source_pdf": "knowledge/rehax_product_catalogue.pdf",
+  "company_info": {
+    "company_name": "ReHAX",
+    "catalogue_title": "ReHAX Catalogue",
+    "catalogue_year": 2026,
+    "total_pages": 56,
+    "overview": "ReHAX integrates movement therapy, body-weight support, robotics, balance training, functional occupational rehabilitation, neuromodulation, cardiopulmonary assessment, and spinal care into connected rehabilitation ecosystems.",
+    "clinical_pillars": [
+      {
+        "id": "neuro_rehabilitation",
+        "name": "Neuro Rehabilitation",
+        "pages": "2-33",
+        "description": "Neurological rehabilitation is a progressive process focused on restoring movement, mobility, balance, coordination and functional independence following injury or disease of the nervous system. Rehax brings together rehabilitation technologies across the recovery journey-supporting patients from early-stage mobilization and assisted movement to standing, gait training, functional activity and advanced mobility."
+      },
+      {
+        "id": "sports_and_advanced_wellness",
+        "name": "Sports & Advanced Wellness",
+        "pages": "34-45",
+        "description": "Sports rehabilitation is more than healing an injury. It means controlling pain and swelling, reloading tissue safely, and rebuilding the strength, power and symmetry an athlete needs to compete again. Rehax brings together technologies for every stage of that journey, from objective force-plate assessment and cold compression recovery to bodyweight supported reloading and data-driven return-to-sport decisions."
+      },
+      {
+        "id": "spinal_rehabilitation",
+        "name": "Spinal Rehabilitation",
+        "pages": "46-55",
+        "description": "Spinal rehabilitation is a progressive process focused on relieving pain, restoring alignment and mobility, and rebuilding the strength that keeps the spine stable. Rehax brings together technologies for every stage of that journey, from objective functional assessment through targeted decompression therapy to core strengthening and a confident return to activity."
+      }
+    ],
+    "contact": {
+      "phone": "+91 9866924411",
+      "email": "hello@rehax.in",
+      "address": "Shed-A, Sy No 534/P Kistapur Village, Kistapur Village, Kistapur, Hyderabad, Medchal-Malkajgiri, Telangana, 501401",
+      "source_page": 56
+    }
+  },
+  "rehabilitation_pathways": {
+    "neuro_rehabilitation": {
+      "title": "Reimagining Neuro Rehabilitation — The Road to Independence",
+      "tagline": "From early activation to independent movement",
+      "source_pages": [
+        2,
+        3
+      ],
+      "therapy_domains": [
+        "Early Mobilization",
+        "Postural Control & Balance",
+        "Body-Weight Supported Mobility",
+        "Robotic Gait Training",
+        "Neural & Muscle Activation"
+      ],
+      "stages": [
+        {
+          "stage": 1,
+          "name": "Lying",
+          "goal": "Early rest and support",
+          "products": [
+            "SUPA"
+          ]
+        },
+        {
+          "stage": 2,
+          "name": "Sitting",
+          "goal": "Building core stability",
+          "products": [
+            "SUPA",
+            "REVA",
+            "ERGO",
+            "ROBOMILL"
+          ]
+        },
+        {
+          "stage": 3,
+          "name": "Standing",
+          "goal": "Gaining strength and balance",
+          "products": [
+            "REVA",
+            "ERGO",
+            "MOVA",
+            "STAND-EZ",
+            "ROBOMILL",
+            "ROBOWALKER",
+            "ZEVYA"
+          ]
+        },
+        {
+          "stage": 4,
+          "name": "Assisted Walking",
+          "goal": "Relearning mobility",
+          "products": [
+            "REVA",
+            "ERGO",
+            "MOVA",
+            "ROBOMILL",
+            "ROBOWALKER",
+            "ZEVYA",
+            "LEVA"
+          ]
+        },
+        {
+          "stage": 5,
+          "name": "Walking Aid",
+          "goal": "More support, more confidence",
+          "products": [
+            "REVA",
+            "ERGO",
+            "MOVA",
+            "ROBOMILL",
+            "ROBOWALKER",
+            "ZEVYA",
+            "LEVA"
+          ]
+        },
+        {
+          "stage": 6,
+          "name": "Independent Walking",
+          "goal": "Regaining independence",
+          "products": [
+            "REVA",
+            "ERGO",
+            "MOVA",
+            "ROBOWALKER",
+            "ZEVYA",
+            "LEVA"
+          ]
+        },
+        {
+          "stage": 7,
+          "name": "Advanced Mobility",
+          "goal": "Moving forward with strength",
+          "products": [
+            "REVA",
+            "ERGO",
+            "MOVA",
+            "LEVA"
+          ]
+        }
+      ],
+      "catalogue_note": "On Page 2 timeline graphic, ZEVYA is printed as 'Zeyva'."
+    },
+    "sports_and_advanced_wellness": {
+      "title": "Advancing Health & Well-Being — The Road to Performance",
+      "tagline": "From injury to peak performance, guided by data",
+      "source_pages": [
+        34,
+        35
+      ],
+      "therapy_domains": [
+        "Force & Balance Testing",
+        "Cold Compression Recovery",
+        "Bodyweight Offloading",
+        "Gait & Load Analytics",
+        "Cardiopulmonary Testing",
+        "Jump & Power Testing"
+      ],
+      "phases": [
+        {
+          "phase": 1,
+          "name": "Phase 1 - Assess & Recover",
+          "steps": [
+            {
+              "step": 1,
+              "name": "Baseline Testing",
+              "goal": "Measuring force, fitness and asymmetry",
+              "products": [
+                "ATHLETIX FORCE",
+                "VHCPX"
+              ]
+            },
+            {
+              "step": 2,
+              "name": "Recovery",
+              "goal": "Reducing pain and swelling",
+              "products": [
+                "ATHLETIX FORCE",
+                "VHCPX",
+                "CRYOPUSH"
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "name": "Phase 2 - Reload",
+          "steps": [
+            {
+              "step": 3,
+              "name": "Protected Loading",
+              "goal": "Walking with reduced body weight",
+              "products": [
+                "ATHLETIX FORCE",
+                "VHCPX",
+                "CRYOPUSH",
+                "LEVA"
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "name": "Phase 3 - Return to Performance",
+          "steps": [
+            {
+              "step": 4,
+              "name": "Gait Retraining",
+              "goal": "Progressive weight bearing",
+              "products": [
+                "ATHLETIX FORCE",
+                "VHCPX",
+                "CRYOPUSH",
+                "LEVA"
+              ]
+            },
+            {
+              "step": 5,
+              "name": "Strength & Fitness",
+              "goal": "Rebuilding power and endurance",
+              "products": [
+                "ATHLETIX FORCE",
+                "VHCPX",
+                "CRYOPUSH",
+                "LEVA"
+              ]
+            },
+            {
+              "step": 6,
+              "name": "Return to Sport",
+              "goal": "Data-driven clearance",
+              "products": [
+                "ATHLETIX FORCE",
+                "VHCPX",
+                "CRYOPUSH",
+                "LEVA"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "spinal_rehabilitation": {
+      "title": "Reimagining Spinal Rehabilitation — The Road to Recovery",
+      "tagline": "From accurate assessment to a stronger, pain-free spine",
+      "source_pages": [
+        46,
+        47
+      ],
+      "therapy_domains": [
+        "Functional Spine Assessment",
+        "Targeted Disc Decompression",
+        "Cervical Restoration",
+        "Psoas & Muscle Release",
+        "Core & Stability Training",
+        "Progress Tracking"
+      ],
+      "phases": [
+        {
+          "phase": 1,
+          "name": "Phase 1 - Assessment",
+          "steps": [
+            {
+              "step": 1,
+              "name": "Assessment",
+              "goal": "Measuring spinal mobility",
+              "products": [
+                "MOBEE SPINE"
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "name": "Phase 2 - Treatment & Therapy",
+          "steps": [
+            {
+              "step": 2,
+              "name": "Pain Relief",
+              "goal": "Decompressing the disc",
+              "products": [
+                "MOBEE SPINE",
+                "KINETRAC DAVINCI"
+              ]
+            },
+            {
+              "step": 3,
+              "name": "Alignment",
+              "goal": "Restoring the natural curve",
+              "products": [
+                "MOBEE SPINE",
+                "KINETRAC DAVINCI",
+                "ICAROS HEALTH"
+              ]
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "name": "Phase 3 - Strengthening",
+          "steps": [
+            {
+              "step": 4,
+              "name": "Mobility",
+              "goal": "Moving with control",
+              "products": [
+                "MOBEE SPINE",
+                "KINETRAC DAVINCI",
+                "ICAROS HEALTH"
+              ]
+            },
+            {
+              "step": 5,
+              "name": "Core Strength",
+              "goal": "Building lasting support",
+              "products": [
+                "MOBEE SPINE",
+                "ICAROS HEALTH"
+              ]
+            },
+            {
+              "step": 6,
+              "name": "Return to Activity",
+              "goal": "Moving with confidence",
+              "products": [
+                "MOBEE SPINE",
+                "ICAROS HEALTH"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "products": [
+    {
+      "id": "reva",
+      "name": "REVA",
+      "aliases": [
+        "REVA Arm and Leg Rehabilitation Trainer"
+      ],
+      "pillar": "Neuro Rehabilitation",
+      "category": "Active-Passive Seated Cycle Trainer",
+      "target_population": "Adult",
+      "source_pages": [
+        4,
+        5
+      ],
+      "description": "The active-passive cycle is designed for seated rehabilitation in a chair or wheelchair. Its key advantage is simultaneous arm and leg cycling, enabling coordinated whole-body movement, endurance training, cardiovascular conditioning, and physical reconditioning in a single session.",
+      "clinical_positioning": "Intended for patients who can sit in a chair or wheelchair in a therapy room, rehabilitation gym, or outpatient setting; bridges the gap after bedside therapy before standing or walking.",
+      "clinical_indications": [
+        "Stroke rehabilitation",
+        "Traumatic brain injury rehabilitation",
+        "Spinal cord injury rehabilitation",
+        "Joint dysfunction"
+      ],
+      "key_features": [
+        "Simultaneous arm and leg cycling",
+        "Coordinated whole-body and bilateral movement practice",
+        "6 interactive training games",
+        "Numerical percentage symmetry display"
+      ],
+      "models": [
+        {
+          "model_name": "REVA",
+          "specifications": {
+            "Training mode": "Arm mode, Passive mode, Assisting mode, Isokinetic mode.",
+            "No. of Games": "6",
+            "Speed regulation": "1~60 r/min",
+            "Resistance level": "0-20 Gear",
+            "Preset a therapy duration": "1~60 min",
+            "Spasticity Level": "1~6 Gear",
+            "Regulation of motor power": "High-Mid-Low",
+            "Reversing time": "0-30 min",
+            "Symmetry display": "Numerical percentage chart."
+          }
+        }
+      ]
+    },
+    {
+      "id": "supa",
+      "name": "SUPA",
+      "aliases": [
+        "SUPA Bedside/Supine Rehabilitation Trainer",
+        "Supine Cycle Rehabilitation Trainer"
+      ],
+      "pillar": "Neuro Rehabilitation",
+      "category": "Bedside / Supine Cycle Rehabilitation Trainer",
+      "target_population": "Adult / Acute / ICU",
+      "source_pages": [
+        6,
+        7
+      ],
+      "description": "The Supine cycle Rehabilitation Trainer is a clinically designed rehabilitation system that enables safe and progressive lower limb therapy for patients in ICU, acute cases. Its intelligent motor-assisted training, adaptive resistance control, and real-time patient monitoring help therapists deliver personalized rehabilitation while improving treatment efficiency and patient engagement.",
+      "clinical_positioning": "Designed primarily for patients who must remain in bed or cannot safely transfer to an exercise chair (severely weak, postoperative, critically ill, or highly dependent). Adjustable horizontal arm positions beside or over a hospital bed.",
+      "clinical_indications": [
+        "Stroke rehabilitation",
+        "Traumatic brain injury rehabilitation",
+        "Spinal cord injury rehabilitation",
+        "Joint dysfunction",
+        "Neurological, orthopedic, and musculoskeletal conditions"
+      ],
+      "key_features": [
+        "Over-bed / bedside adjustable horizontal arm",
+        "Active, Passive, Assisting, and Isokinetic modes",
+        "Spasm, Emergency Stop, Overspeed, and High-RPM reminder protections",
+        "6 interactive training games and percentage symmetry display"
+      ],
+      "models": [
+        {
+          "model_name": "SUPA",
+          "specifications": {
+            "Training mode": "Active mode, Passive mode, Assisting mode, Isokinetic mode.",
+            "Arm and leg exercise simultaneously": "NO",
+            "No. of Games": "6",
+            "Speed regulation": "1~60 r/min",
+            "Resistance level": "0-20 Gear",
+            "Preset a therapy duration": "1~60 min",
+            "Spasticity level": "1~6 Gear",
+            "Regulation of motor power": "High-Mid-Low",
+            "Reversing time": "0-30 min",
+            "Protection functions": "Spasm protection, Emergency stop protection, Overspeed protection, RPM setting too large reminder.",
+            "Symmetry display": "Numerical percentage chart."
+          }
+        }
+      ]
+    },
+    {
+      "id": "zevya",
+      "name": "ZEVYA",
+      "aliases": [
+        "Zeyva",
+        "Rehax Ceiling Rehabilitation System"
+      ],
+      "pillar": "Neuro Rehabilitation",
+      "category": "Ceiling Body-Weight Support System",
+      "target_population": "Adult & Pediatric",
+      "source_pages": [
+        8,
+        9
+      ],
+      "description": "Ceiling rehabilitation systems provide overhead body-weight support for safer gait and mobility training, reducing fall risk and therapist strain while enabling more intensive rehabilitation. At Rehax, we design complete ceiling-based rehabilitation environments focused on patient recovery, therapist efficiency, and long-term flexibility.",
+      "clinical_indications": [
+        "Stroke rehabilitation",
+        "Traumatic brain injury rehabilitation",
+        "Spinal cord injury rehabilitation",
+        "Joint dysfunction"
+      ],
+      "key_features": [
+        "Continuous overhead body-weight support reducing fall risk and therapist strain",
+        "Compatible with Straight, Loop, and H-type tracks (Straight track for Zevya-C)",
+        "Supports adult and pediatric functional, gait, mobility, balance, and strength programs"
+      ],
+      "models": [
+        {
+          "model_name": "Zevya-1",
+          "specifications": {
+            "Support Type": "Static",
+            "Compatible Tracks": "Straight, loop, H type",
+            "Vertical lift": "Yes",
+            "Horizontal motorized": "No",
+            "Fixed point locking": "No",
+            "CPM mode; speed set": "No",
+            "Weight measure function": "No",
+            "Dynamic Body weight support": "No",
+            "Can walk on stairs, sit to stand training": "No"
+          }
+        },
+        {
+          "model_name": "Zevya-2",
+          "specifications": {
+            "Support Type": "Static",
+            "Compatible Tracks": "Straight, loop, H type",
+            "Vertical lift": "Yes",
+            "Horizontal motorized": "No",
+            "Fixed point locking": "No",
+            "CPM mode; speed set": "No",
+            "Weight measure function": "Yes",
+            "Dynamic Body weight support": "No",
+            "Can walk on stairs, sit to stand training": "No"
+          }
+        },
+        {
+          "model_name": "Zevya-3",
+          "specifications": {
+            "Support Type": "Static",
+            "Compatible Tracks": "Straight, loop, H type",
+            "Vertical lift": "Yes",
+            "Horizontal motorized": "Yes",
+            "Fixed point locking": "Yes",
+            "CPM mode; speed set": "No",
+            "Weight measure function": "Yes",
+            "Dynamic Body weight support": "No",
+            "Can walk on stairs, sit to stand training": "No"
+          }
+        },
+        {
+          "model_name": "Zevya-4",
+          "specifications": {
+            "Support Type": "Static",
+            "Compatible Tracks": "Straight, loop, H type",
+            "Vertical lift": "Yes",
+            "Horizontal motorized": "Yes",
+            "Fixed point locking": "Yes",
+            "CPM mode; speed set": "Yes",
+            "Weight measure function": "Yes",
+            "Dynamic Body weight support": "No",
+            "Can walk on stairs, sit to stand training": "No"
+          }
+        },
+        {
+          "model_name": "Zevya-C",
+          "specifications": {
+            "Support Type": "Dynamic",
+            "Compatible Tracks": "Straight",
+            "Vertical lift": "Yes",
+            "Horizontal motorized": "Yes",
+            "Fixed point locking": "Yes",
+            "CPM mode; speed set": "Yes",
+            "Weight measure function": "Yes",
+            "Dynamic Body weight support": "Yes",
+            "Can walk on stairs, sit to stand training": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "robowalker",
+      "name": "ROBOWALKER",
+      "aliases": [
+        "RoboWalk"
+      ],
+      "pillar": "Neuro Rehabilitation",
+      "category": "Powered Lower-Limb Gait Exoskeleton & Walking Frame",
+      "target_population": "Adult (18-70 years)",
+      "source_pages": [
+        10,
+        11
+      ],
+      "description": "RoboWalk is a robotic lower-limb gait rehabilitation system designed to support safe, repetitive, and progressive walking therapy. It combines a powered lower-limb exoskeleton with a stable walking frame, allowing patients to practice standing, stepping, and overground walking under therapist supervision.",
+      "clinical_indications": [
+        "Functional rehabilitation applications",
+        "Gait & mobility training programs",
+        "Mobility, balance & strength training"
+      ],
+      "key_features": [
+        "Powered lower-limb exoskeleton moving parallel to patient's legs (hip & knee assistance)",
+        "5 training modes: Passive, Walking-in-Place, Active, Backward, Resistance/Fat-Burning"
+      ],
+      "training_modes": [
+        "Passive Training Mode",
+        "Walking-in-Place Mode",
+        "Active Training Mode",
+        "Backward Training Mode",
+        "Resistance/Fat-Burning Training Mode"
+      ],
+      "models": [
+        {
+          "model_name": "WAL-D1",
+          "specifications": {
+            "User Height": "150-170cm",
+            "Max User Weight": "≤ 120kg",
+            "Color": "White + Black",
+            "Battery Capacity": "21Ah",
+            "Age Reference": "18-70 years old",
+            "Shared Hardware Components": "Handle Bar, Back Support Thrust, Motorised Joint, Foot Tray"
+          }
+        },
+        {
+          "model_name": "WAL-D2",
+          "specifications": {
+            "User Height": "170-190 cm",
+            "Max User Weight": "≤ 120kg",
+            "Color": "White + Black",
+            "Battery Capacity": "21Ah",
+            "Age Reference": "18-70 years old",
+            "Shared Hardware Components": "Handle Bar, Back Support Thrust, Motorised Joint, Foot Tray"
+          }
+        }
+      ]
+    },
+    {
+      "id": "robomill",
+      "name": "ROBOMILL",
+      "aliases": [
+        "RoboMill BZRH02"
+      ],
+      "pillar": "Neuro Rehabilitation",
+      "category": "Overground Lower-Limb Exoskeleton Gait Trainer",
+      "target_population": "Adult (18-70 years)",
+      "source_pages": [
+        12,
+        13
+      ],
+      "description": "The RoboMill is presented as a lower-limb exoskeleton rehabilitation and gait-training system designed to support guided leg movement, repetitive walking practice, and focused rehabilitation of individual lower limbs. It can assist therapists in delivering structured training based on the user’s mobility level, affected side, functional ability, and rehabilitation goals.",
+      "clinical_indications": [
+        "Functional rehabilitation applications",
+        "Gait & mobility training programs",
+        "Unilateral (Left/Right leg) or bilateral gait rehabilitation"
+      ],
+      "key_features": [
+        "Walking Training Mode and Left/Right Leg Training Mode",
+        "Adjustable forearm support, pelvic support belt, lower-leg support cuffs, foot positioning platform",
+        "Patient hand grip, main lift/adjustment column, side storage rack, locking caster wheels"
+      ],
+      "training_modes": [
+        "Walking Training Mode",
+        "Left / Right Leg Training"
+      ],
+      "models": [
+        {
+          "model_name": "BZRH02",
+          "specifications": {
+            "User Height": "150-190CM",
+            "Max User Weight": "≤ 120kg",
+            "Product Weight": "102Kg",
+            "Gross Weight": "141Kg",
+            "Age Reference": "18-70 years old"
+          }
+        }
+      ]
+    },
+    {
+      "id": "robomill_kids",
+      "name": "ROBOMILL KIDS",
+      "aliases": [
+        "RoboMill Pediatric"
+      ],
+      "pillar": "Neuro Rehabilitation",
+      "category": "Pediatric Overground Lower-Limb Exoskeleton Gait Trainer",
+      "target_population": "Pediatric (User height 110-145 cm)",
+      "is_pediatric": true,
+      "source_pages": [
+        14,
+        15
+      ],
+      "description": "Pediatric lower-limb exoskeleton and overground gait-training system supporting guided leg movement, repetitive real-ground walking practice, and targeted bilateral or unilateral lower-limb rehabilitation for children.",
+      "editorial_note": "Catalogue pp. 14-15 body text reuses general RoboMill prose; Page 15 pediatric specifications (82 kg, 105 cm length, <100 kg capacity, 110-145 cm height) govern this variant.",
+      "clinical_indications": [
+        "Neurological disorders",
+        "Inherited muscle diseases",
+        "Brain injury and post-surgical complications",
+        "Other lower-limb functional disorders"
+      ],
+      "key_features": [
+        "Supports real-ground walking (unlike conventional treadmill-based trainers)",
+        "Supports bilateral gait training or targeted practice for an affected leg",
+        "6-hour charging time and 6-hour battery backup"
+      ],
+      "models": [
+        {
+          "model_name": "ROBOMILL KIDS",
+          "specifications": {
+            "Product Weight": "82KG",
+            "Product Length": "105CM",
+            "Weight Capacity": "<100KG",
+            "Charging Time": "6HRS",
+            "Battery Backup": "6HRS",
+            "User Height": "110-145cm",
+            "Gross Weight": "125kg",
+            "Target Population": "Pediatric"
+          }
+        }
+      ]
+    },
+    {
+      "id": "robokid",
+      "name": "ROBOKID",
+      "aliases": [
+        "KS-YDKF1",
+        "KS-YDKF1 Pediatric Lower Limb Exoskeleton"
+      ],
+      "pillar": "Neuro Rehabilitation",
+      "category": "Intelligent Pediatric Lower-Limb Exoskeleton",
+      "target_population": "Pediatric (Applicable height 0.8-1.6 m)",
+      "is_pediatric": true,
+      "source_pages": [
+        16,
+        17
+      ],
+      "description": "The KS-YDKF1 Pediatric Lower Limb Exoskeleton is an intelligent robotic rehabilitation system designed for children with lower-limb motor impairments. It supports repetitive, controlled gait training to improve walking ability, coordination, balance, posture, and natural movement patterns. Through precise robotic assistance and real-time motion control, the system enables safe, standardized training while adapting to each child’s rehabilitation needs and supporting motor learning through repetition.",
+      "clinical_indications": [
+        "Pediatric lower-limb motor impairments",
+        "Neuroplasticity-based repetitive gait rehabilitation"
+      ],
+      "key_features": [
+        "Intelligent gait assistance with real-time motion control",
+        "Pediatric ergonomic design and adjustable structure",
+        "Comfortable body support and personalized training",
+        "Replaceable battery with 4-hour endurance"
+      ],
+      "models": [
+        {
+          "model_name": "KS-YDKF1",
+          "specifications": {
+            "Product Weight": "90 kg",
+            "Applicable Height": "0.8-1.6 m",
+            "Product Width": "640 730 mm",
+            "Inner Hip Width": "260-350 mm",
+            "Product Length": "660 750 mm",
+            "Product Height": "1225-1330 mm",
+            "Product Endurance": "4 hours (Battery Replaceable)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mova",
+      "name": "MOVA",
+      "aliases": [
+        "Trainer MOVA",
+        "INTERACTIVE MOVA PRO"
+      ],
+      "pillar": "Neuro Rehabilitation",
+      "category": "Dynamic Standing Frame & Balance Trainer",
+      "target_population": "Users 135-200 cm (53-78 in), up to 140 kg (309 lbs)",
+      "source_pages": [
+        18,
+        19
+      ],
+      "description": "Trainer MOVA is a dynamic standing frame for postural control and balance training in a fall-safe environment. Suitable for all patients, even those unable to stand. Designed for daily use in clinics and at home.",
+      "clinical_indications": [
+        "Static postural control",
+        "Anticipatory postural control",
+        "Dual-task balance training",
+        "Muscle power training (even for patients unable to stand)"
+      ],
+      "key_features": [
+        "Dynamic balance unit with spring resistance settings",
+        "Fall-safe design with quick and easy setup for clinic and home",
+        "Rehax-soft software for assessment, training, gaming, saving, documentation, and evaluation"
+      ],
+      "models": [
+        {
+          "model_name": "MOVA",
+          "specifications": {
+            "Minimum User Height": "53 in. (135 cm)",
+            "Maximum User Height": "78 in. (200 cm)",
+            "Maximum User Weight": "309 lbs. (140 kg)",
+            "Software": "Rehax-soft (Assessment, Training, Gaming, Documentation)",
+            "Setting": "Clinics and home daily use"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stand_ez",
+      "name": "STAND-EZ",
+      "aliases": [
+        "STAND EZ"
+      ],
+      "pillar": "Neuro Rehabilitation",
+      "category": "Supported Standing & Sit-to-Stand Transfer System",
+      "target_population": "Adult / Geriatric / Multi-patient",
+      "source_pages": [
+        20,
+        21
+      ],
+      "description": "STAND EZ is a rehabilitation system designed to assist patients with supported standing, postural positioning, and therapeutic exercise. It provides a structured rehabilitation environment for individuals with reduced mobility, impaired lower-limb strength, or difficulty maintaining an upright posture. Its supportive frame, patient positioning system, and adjustable rehabilitation components are intended to facilitate progressive standing activities and functional mobility training under clinical supervision.",
+      "clinical_indications": [
+        "Orthopaedic rehabilitation",
+        "Neurological rehabilitation",
+        "Geriatric rehabilitation",
+        "Sports rehabilitation",
+        "Patients with reduced mobility, impaired lower-limb strength, or upright posture difficulty"
+      ],
+      "key_features": [
+        "Converts manual patient lifting into a supported sit-to-stand transfer",
+        "Key operations: Transfer, Trunk & Arm Strengthening, Standing, Clinical Care & Inspection",
+        "Early & Safe Mobilisation Enables earlier weight-bearing and functional movement with reduced joint stress.",
+        "Reduced Joint Load Minimises impact forces, allowing pain-free and repetitive practice.",
+        "Improved Strength & Endurance Supports progressive muscle strengthening and cardiovascular fitness.",
+        "Faster Functional Recovery Helps patients regain mobility and independence more quickly.",
+        "Enhanced Balance & Postural Control Facilitates safer, more confident walking and functional activities.",
+        "Versatile for Multiple Patient Groups Suitable for orthopaedic, neurological, geriatric and sports rehabilitation."
+      ],
+      "models": [
+        {
+          "model_name": "STAND-EZ",
+          "specifications": {
+            "Key Operations": "Transfer, Trunk & Arm Strengthening, Standing, Clinical Care & Inspection",
+            "Patient Groups": "Orthopaedic, neurological, geriatric, and sports rehabilitation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ergo",
+      "name": "ERGO",
+      "aliases": [
+        "ERGO OT Table",
+        "ERGO LIFT",
+        "ERGO VISION"
+      ],
+      "pillar": "Neuro Rehabilitation",
+      "category": "Upper-Limb & Hand Functional Training OT Table",
+      "target_population": "Users 135-200 cm (53-78 in), up to 140 kg (309 lbs)",
+      "source_pages": [
+        22,
+        23,
+        24,
+        25
+      ],
+      "description": "The device uses mechanical structures to provide upper-limb functional training, including flexion, extension, rotation, grasping, pinching and other coordinated movements. It helps improve muscle strength and endurance, increase joint range of motion, enhance hand proprioception and support hand– eye coordination.",
+      "clinical_indications": [
+        "Hand dysfunction from stroke, SCI, or cerebrovascular disease",
+        "Rheumatoid arthritis and osteoarthritis",
+        "Hand fractures and postoperative conditions",
+        "Restricted joint movement and hand muscle weakness"
+      ],
+      "key_features": [
+        "Grip & strength training, resistance-based hand training, forearm rotation, fine motor & dexterity",
+        "Precise resistance regulation and ergonomic structure",
+        "ERGO LIFT adds motorized/adjustable table height; ERGO VISION adds interactive screen games and report generation"
+      ],
+      "models": [
+        {
+          "model_name": "ERGO",
+          "specifications": {
+            "Minimum User Height": "53 in. (135 cm)",
+            "Maximum User Height": "78 in. (200 cm)",
+            "Maximum User Weight": "309 lbs. (140 kg)",
+            "Table Height Adjustment": "No",
+            "Games": "No",
+            "Reports generation": "No"
+          }
+        },
+        {
+          "model_name": "ERGO LIFT",
+          "specifications": {
+            "Minimum User Height": "53 in. (135 cm)",
+            "Maximum User Height": "78 in. (200 cm)",
+            "Maximum User Weight": "309 lbs. (140 kg)",
+            "Table Height Adjustment": "Yes",
+            "Games": "No",
+            "Reports generation": "No"
+          }
+        },
+        {
+          "model_name": "ERGO VISION",
+          "specifications": {
+            "Minimum User Height": "53 in. (135 cm)",
+            "Maximum User Height": "78 in. (200 cm)",
+            "Maximum User Weight": "309 lbs. (140 kg)",
+            "Table Height Adjustment": "Yes",
+            "Games": "Yes",
+            "Reports generation": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mag_rex_p",
+      "name": "MAG REX-P",
+      "aliases": [
+        "MagRex-P",
+        "MagRex PMS"
+      ],
+      "pillar": "Neuro Rehabilitation",
+      "category": "Peripheral Magnetic Stimulation (PMS) System",
+      "target_population": "Adult / Clinical",
+      "source_pages": [
+        26,
+        27
+      ],
+      "description": "MagRex Peripheral Magnetic Stimulation (PMS) is an advanced, non-contact and non-invasive therapeutic system designed to deliver high-intensity electromagnetic stimulation to peripheral nerves, muscles, and soft tissues. The system is intended for use in clinical environments including pain management, orthopedics, urology, and physical medicine & rehabilitation.MagRex enables deep tissue stimulation without electrodes, offering a comfortable alternative to conventional electrical stimulation therapies.",
+      "clinical_indications": [
+        "Acute and chronic pain",
+        "Ligament injuries",
+        "Inflammatory conditions",
+        "Musculoskeletal rehabilitation",
+        "Urinary incontinence (Uro-gynecology)",
+        "Soft tissue regeneration"
+      ],
+      "key_features": [
+        "Non-contact, non-invasive deep tissue stimulation without electrodes",
+        "10.1-inch touchscreen interface",
+        "360° articulating / rotatable applicator arm",
+        "Water cooling system"
+      ],
+      "models": [
+        {
+          "model_name": "MagRex-P",
+          "specifications": {
+            "Device Type": "Peripheral Magnetic Stimulator",
+            "Magnetic Intensity": "Up to 7.5 Tesla",
+            "Frequency Range": "1 to 150 Hz",
+            "Programs": "30 Basic + 30 Custom",
+            "Modulation": "4 Modes",
+            "Display": "10.1-inch Touchscreen",
+            "Cooling System": "Water Cooling",
+            "Applicator Arm": "360° Rotatable",
+            "Application Type": "Non-contact, Non-invasive",
+            "Treatment Programs": "30 Basic Programs"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mag_rex_t",
+      "name": "MAG REX-T",
+      "aliases": [
+        "MagRex-T",
+        "MagRex TMS"
+      ],
+      "pillar": "Neuro Rehabilitation",
+      "category": "Transcranial Magnetic Stimulation (TMS) System",
+      "target_population": "Clinical Neurological & Psychiatric",
+      "source_pages": [
+        28,
+        29
+      ],
+      "description": "MagRex‑T Transcranial Magnetic Stimulation (TMS) is a non-invasive medical device designed to deliver targeted electromagnetic stimulation to specific regions of the brain. The system is intended for clinical use in neurological and psychiatric conditions, supporting neuromodulation through controlled magnetic pulses without the need for surgery, anesthesia, or implanted electrodes. MagRex‑T enables precise cortical stimulation with a patient-friendly and clinician- controlled interface.",
+      "clinical_indications": [
+        "Depression",
+        "Bipolar disorder",
+        "Dementia",
+        "Parkinson's disease",
+        "Other neurological and psychiatric conditions (per clinical judgment & regulatory approval)"
+      ],
+      "key_features": [
+        "Non-invasive brain stimulation (TMS / rTMS / TBS) without surgery, anesthesia, or implanted electrodes",
+        "10.1-inch touchscreen interface & 360° articulating arm",
+        "Water cooling system and painless treatment approach"
+      ],
+      "models": [
+        {
+          "model_name": "MagRex-T",
+          "specifications": {
+            "Device Type": "Transcranial Magnetic Stimulator",
+            "Magnetic Intensity": "Up to 7.5 Tesla",
+            "Stimulation Modes": "TMS / rTMS / TBS",
+            "Programs": "30 Basic + 30 Custom",
+            "Display": "10.1-inch Touchscreen",
+            "Cooling System": "Water Cooling",
+            "Arm System": "360° Rotatable",
+            "Application Type": "Non-invasive",
+            "Treatment Programs": "30 Basic Programs",
+            "Frequency Range": "1 to 150 Hz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vhcpx",
+      "name": "VHCPX",
+      "aliases": [
+        "vhPCX",
+        "VH CPET"
+      ],
+      "pillar": "Neuro Rehabilitation",
+      "cross_pillar_reference": [
+        "Sports & Advanced Wellness"
+      ],
+      "category": "All-in-One Cardiopulmonary Exercise Testing (CPET) System",
+      "target_population": "Adult, Pediatric & Geriatric",
+      "source_pages": [
+        30,
+        31,
+        32,
+        33
+      ],
+      "description": "VHCPX is an advanced, all-in-one Cardiopulmonary Exercise Testing (CPET) system designed to assess cardiovascular, respiratory, and metabolic responses during physical activity. Integrating real-time ECG, oxygen and carbon dioxide analysis, SpO₂, and exercise blood pressure monitoring, the system enables comprehensive physiological assessment during treadmill or cycle ergometer testing. It supports clinical evaluation, rehabilitation planning, and exercise performance assessment.",
+      "clinical_indications": [
+        "Cardiology",
+        "Respiratory evaluation",
+        "Rehabilitation planning",
+        "Geriatrics and Pediatrics",
+        "Sports exercise performance assessment"
+      ],
+      "key_features": [
+        "All-in-one portable CPET integrating ECG, O2/CO2, SpO2, and stress blood pressure",
+        "Apple macOS / iMacOS-based interface with HD 5000 display support",
+        "Temporal (time-axis) CPET with 3-in-1 collector (ECG, respiration, calibrator) and 2\" color screen",
+        "12-lead standard + EASI 18-lead ECG via Bluetooth wireless"
+      ],
+      "models": [
+        {
+          "model_name": "VHCPX",
+          "specifications": {
+            "System Type": "All-in-One CPET System",
+            "Display Platform": "Apple macOS-based interface",
+            "Monitoring Modules": "ECG, O2/CO2, SpO2, Stress BP",
+            "Exercise Modes": "Treadmill / Ergometer",
+            "Outputs": "Intelligent Analysis, Frequency ECG, Editable Report",
+            "Application": "Resting ECG, Stress-test ECG. Spirometry",
+            "Characteristic": "Temporal- Time Axis CPET",
+            "ECG Transmission": "Wireless-Bluetooth",
+            "ECG Lead": "12-lead standard and EASIstandard for 18-lead",
+            "Measuring Method": "Breath-by-breath, cable-free patient tubing",
+            "Applications": "Resting & stress ECG, CPET, spirometry, indirect calorimetry",
+            "Displayed Graphs": "Gas exchange, spirogram, 9-panel Wasserman, flow-volume, calorimetry, IC, blood gasses",
+            "Pulmonary Parameters": "V02, V02 max, VC02, RER, VT, fR, VE, pO2, pCO2, PETCO2, IC, OUES, FVC, SVC, MVV, EELV, VE/VC02 slope, AT values",
+            "Cardiovascular": "HR, HR max, HRR, VO2/HR, CO",
+            "Metabolic": "MET, resting & exercise energy expenditure",
+            "Flow": "+18 l/s · ±2 % or 50 ml/s",
+            "Volume": "500 l/min · ±2 % or 50 ml/s",
+            "Flow Sensor": "Single use or disinfectable",
+            "CO2 Sensor": "NDIR · 0–10 % · 0.05 % · T90 130 ms · measures ambient CO2",
+            "O2 Sensor": "Electro-chemical · 0–100 % · 0.05 % · T90 130 ms · characteristics measurement",
+            "CO2 Absorber": "Sets absolute zero of CO2",
+            "Printline & Load Control": "Automatic or manual",
+            "Protocols": "User-defined and ramp",
+            "Built-in Features": "Arrhythmia detection, auto print, lead placement guide",
+            "Emergency Stop": "Software and manual button",
+            "Live Test Data": "HR, BP, RPP, load, MET, ST level & slope, stage timing, treadmill & ergometer data, 12-lead ECG, SpO2",
+            "Additional Options": "Reference ECG, extra report page, average complex, layout, speed, sensitivity & filters, manual control",
+            "ECG Recorder": "Touch panel, ingress protected",
+            "Summarv & Overview": "Predefined conclusions; ST, BP, HR and load overview",
+            "ST Analysis": "Adjustable ST, ST/HR index, risk scores, per-stage STL/STS, ST maps, averaged ECG",
+            "QT & ST Measurement": "QT by tangent method - ST at J + X ms or adaptive J + RR/X",
+            "Report": "Test details, load, HR & BP (rest, peak, recovery), max. ST changes, RPP (rest, peak, ratio)",
+            "Trend Graphs": "ST, BP, HR, MET, load, speed, elevation",
+            "Anaerobic Threshold": "Gas exchange, ventilatory equivalents, V-slope, RER = 1"
+          }
+        }
+      ],
+      "competitor_comparison": {
+        "is_rehax_product": false,
+        "competitor_name": "BTL CPET",
+        "rehax_product_name": "VH CPET (VHCPX)",
+        "note": "BTL CPET is included strictly as a competitor benchmark from Page 33 and is NOT a ReHAX product.",
+        "key_differences_by_section": [
+          {
+            "section": "SYSTEM & SOFTWARE",
+            "rows": [
+              {
+                "parameter": "Operating System",
+                "btl_cpet": "Windows",
+                "vh_cpet": "iMacOS"
+              },
+              {
+                "parameter": "Display",
+                "btl_cpet": "Depends on the Windows monitor",
+                "vh_cpet": "HD, 5000 resolution"
+              },
+              {
+                "parameter": "CPET Concept",
+                "btl_cpet": "Classic CPET",
+                "vh_cpet": "Temporal (time-axis) CPET"
+              },
+              {
+                "parameter": "ECG Leads",
+                "btl_cpet": "12-lead",
+                "vh_cpet": "12-lead + EASI 18-lead"
+              },
+              {
+                "parameter": "QTc Calculation",
+                "btl_cpet": "Bazett, Hodges, Fridericia, Framingham",
+                "vh_cpet": "Bazett, Framingham"
+              },
+              {
+                "parameter": "Automatic BP & SpO2",
+                "btl_cpet": "Yes",
+                "vh_cpet": "Yes, plus exercise BP monitor controlled in software"
+              },
+              {
+                "parameter": "Applications",
+                "btl_cpet": "Standard set",
+                "vh_cpet": "Standard set + basic metabolism"
+              },
+              {
+                "parameter": "Displayed Graphs",
+                "btl_cpet": "Standard set",
+                "vh_cpet": "Standard set + Slope and Stroke Volume curve"
+              }
+            ]
+          },
+          {
+            "section": "DATA COLLECTION & CONNECTIVITY",
+            "rows": [
+              {
+                "parameter": "ECG Transmission",
+                "btl_cpet": "Wireless, Wi-Fi",
+                "vh_cpet": "Wireless, Bluetooth"
+              },
+              {
+                "parameter": "Data Collection",
+                "btl_cpet": "ECG device and respiration sensor are separate",
+                "vh_cpet": "3-in-1 collector: ECG, respiration and calibrator in one device"
+              },
+              {
+                "parameter": "Device Screen",
+                "btl_cpet": "None",
+                "vh_cpet": "2\" colour screen: environment, HR, gas and battery status"
+              },
+              {
+                "parameter": "Flow Sensor Type",
+                "btl_cpet": "Not specified",
+                "vh_cpet": "Dual-flow differential pressure sensor"
+              },
+              {
+                "parameter": "Moving Parts",
+                "btl_cpet": "No",
+                "vh_cpet": "Built into the 3-in-1 collector"
+              },
+              {
+                "parameter": "Flow Resistance",
+                "btl_cpet": "≤ 0.06 kPa/l/s @ 15 l/s",
+                "vh_cpet": "≤ 0.07 kPa/l/s @ 15 l/s"
+              }
+            ]
+          },
+          {
+            "section": "ECG RECORDER",
+            "rows": [
+              {
+                "parameter": "Display",
+                "btl_cpet": "2.8\", 240 × 320",
+                "vh_cpet": "2\", 410 × 502"
+              },
+              {
+                "parameter": "Dimensions",
+                "btl_cpet": "82 × 87 × 25 mm",
+                "vh_cpet": "133.3 × 110 × 2.5 mm"
+              },
+              {
+                "parameter": "Weight",
+                "btl_cpet": "150 g",
+                "vh_cpet": "700 g"
+              },
+              {
+                "parameter": "Battery",
+                "btl_cpet": "Lithium, up to 8 hours",
+                "vh_cpet": "Lithium, up to 6 hours, replaceable"
+              },
+              {
+                "parameter": "Wireless",
+                "btl_cpet": "Wi-Fi, 2.4 GHz",
+                "vh_cpet": "Bluetooth"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "leva",
+      "name": "LEVA",
+      "aliases": [
+        "LEVA PRO",
+        "LEVA FROUDE SERIES"
+      ],
+      "pillar": "Sports & Advanced Wellness",
+      "cross_pillar_reference": [
+        "Neuro Rehabilitation"
+      ],
+      "category": "Differential Air-Pressure Bodyweight-Offloading Treadmill",
+      "target_population": "Adult / Neurological, Orthopaedic & Sports",
+      "source_pages": [
+        36,
+        37,
+        38,
+        39
+      ],
+      "description": "The LEVA creates a controlled rehabilitation environment where patients can walk or run while carrying only a selected percentage of their normal body weight. Using differential air pressure, the system reduces effective lower-limb loading while allowing natural, unrestricted movement. Body-weight loading can be progressively adjusted according to the patient’s ability, tolerance and stage of recovery—supporting earlier gait practice and a gradual transition toward full-weight-bearing activity.",
+      "clinical_indications": [
+        "Neurological rehabilitation",
+        "Sports rehabilitation",
+        "Orthopaedic rehabilitation",
+        "Gait assessment and retraining",
+        "Conditioning and mobility restoration"
+      ],
+      "key_features": [
+        "Differential air-pressure lower-limb bodyweight offloading",
+        "Reduced lower-limb loading for earlier gait practice and high-repetition training",
+        "Per-foot GRF, COP, cadence, and step length analytics on LEVA PRO and LEVA FROUDE SERIES"
+      ],
+      "gait_analytics_parameters": [
+        {
+          "parameter": "Peak GRF",
+          "description": "Maximum force recorded during a gait cycle",
+          "clinical_value": "Monitoring limb loading"
+        },
+        {
+          "parameter": "Average GRF",
+          "description": "Mean measured ground reaction force",
+          "clinical_value": "Assessing loading exposure"
+        },
+        {
+          "parameter": "Step Time",
+          "description": "Duration between consecutive foot contacts",
+          "clinical_value": "Temporal gait assessment"
+        },
+        {
+          "parameter": "Stance Time",
+          "description": "Duration of foot-ground contact",
+          "clinical_value": "Gait phase assessment"
+        },
+        {
+          "parameter": "Step to Step Variability",
+          "description": "Variation between successive steps",
+          "clinical_value": "Evaluating gait consistency"
+        },
+        {
+          "parameter": "Gait Symmetry Index",
+          "description": "Quantitative comparison between limbs",
+          "clinical_value": "Monitoring asymmetrical walking"
+        },
+        {
+          "parameter": "COP trajectory",
+          "description": "Path followed by the centre of pressure",
+          "clinical_value": "Assessing weight-transfer patterns"
+        },
+        {
+          "parameter": "COP Displacement",
+          "description": "Movement of COP across the measurement area",
+          "clinical_value": "Examining loading behaviour"
+        },
+        {
+          "parameter": "Loading Rate",
+          "description": "Rate of force application",
+          "clinical_value": "Evaluating impact-loading characteristics"
+        },
+        {
+          "parameter": "Rehabilitation Trend Analysis",
+          "description": "Comparison of gait parameters across sessions",
+          "clinical_value": "Monitoring patient progression"
+        }
+      ],
+      "editorial_note": "Aligned Page 39 comparison matrix with Page 37 differentiators: LEVA uses Manual Static Offloading; LEVA PRO uses Automatic Static Offloading (1 force plate, 4 load cells, 10 protocols); LEVA FROUDE SERIES uses Dynamic Load Locking (2 force plates, 8 load cells, camera, AI diagnostics, 50 protocols, up to 18 km/h).",
+      "models": [
+        {
+          "model_name": "LEVA",
+          "specifications": {
+            "Offloading Technology": "Manual Static Offloading",
+            "Minimum Speed": "1km/h",
+            "Maximum Speed": "12km/h",
+            "Offloading Adjustment": "Manual",
+            "Offloading Mode": "Static",
+            "Pressure Control": "Manual Regulator",
+            "Height Adjustment": "No",
+            "Air Pressure Sensor": "No",
+            "Dynamic Load Locking": "No",
+            "Force Plates": "No",
+            "Load Cells": "No",
+            "Ground Reaction Force": "No",
+            "Cadence": "No",
+            "Step Length": "No",
+            "Centre of Pressure": "No",
+            "Treadmill Speed": "No",
+            "Force based Gait Assessment": "No",
+            "Quantitative Gait Data": "No",
+            "Display Screen": "Not specified",
+            "Real time Gait Data Display": "No",
+            "Patient Reports": "No",
+            "Customised Protocols": "Not specified",
+            "Integrated Camera": "Not specified",
+            "AI Diagnostics": "No",
+            "GRF Data Reporting": "No",
+            "COP Data Availability": "No"
+          }
+        },
+        {
+          "model_name": "LEVA PRO",
+          "specifications": {
+            "Offloading Technology": "Automatic Static Offloading with Gait Analytics",
+            "Minimum Speed": "1km/h",
+            "Maximum Speed": "12km/h",
+            "Offloading Adjustment": "Automatic",
+            "Offloading Mode": "Static (Automatic)",
+            "Pressure Control": "Automatic",
+            "Height Adjustment": "Yes",
+            "Air Pressure Sensor": "Yes",
+            "Dynamic Load Locking": "No (Static offloading per Page 37; Page 39 table conflicts)",
+            "Force Plates": "1",
+            "Load Cells": "4",
+            "Ground Reaction Force": "Yes",
+            "Cadence": "Yes",
+            "Step Length": "Yes",
+            "Centre of Pressure": "Yes",
+            "Treadmill Speed": "Yes",
+            "Force based Gait Assessment": "Yes",
+            "Quantitative Gait Data": "Yes",
+            "Display Screen": "Yes",
+            "Real time Gait Data Display": "Yes",
+            "Patient Reports": "Yes",
+            "Customised Protocols": "10",
+            "Integrated Camera": "No",
+            "AI Diagnostics": "No",
+            "GRF Data Reporting": "Yes",
+            "COP Data Availability": "Yes"
+          }
+        },
+        {
+          "model_name": "LEVA FROUDE SERIES",
+          "specifications": {
+            "Offloading Technology": "Dynamic Load Locking with Advanced Biomechanics",
+            "Minimum Speed": "1km/h",
+            "Maximum Speed": "18km/h",
+            "Offloading Adjustment": "Automatic",
+            "Offloading Mode": "Dynamic Load Locking",
+            "Pressure Control": "Automatic",
+            "Height Adjustment": "Yes",
+            "Air Pressure Sensor": "Yes",
+            "Dynamic Load Locking": "Yes",
+            "Force Plates": "2",
+            "Load Cells": "8",
+            "Ground Reaction Force": "Yes",
+            "Cadence": "Yes",
+            "Step Length": "Yes",
+            "Centre of Pressure": "Yes",
+            "Treadmill Speed": "Yes",
+            "Force based Gait Assessment": "Yes",
+            "Quantitative Gait Data": "Yes",
+            "Display Screen": "Yes",
+            "Real time Gait Data Display": "Yes",
+            "Patient Reports": "Yes",
+            "Customised Protocols": "50",
+            "Integrated Camera": "Yes",
+            "AI Diagnostics": "Yes",
+            "GRF Data Reporting": "Yes",
+            "COP Data Availability": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "athletix_force",
+      "name": "ATHLETIX FORCE",
+      "aliases": [
+        "Portable Force Plates",
+        "T137"
+      ],
+      "pillar": "Sports & Advanced Wellness",
+      "category": "Portable Wireless Dual Force Plates",
+      "target_population": "Athletes, Rehabilitation Patients & Researchers",
+      "source_pages": [
+        40,
+        41,
+        42,
+        43
+      ],
+      "description": "The Athletix Force Portable Force Plates are designed for elite sports science, rehabilitation, biomechanics, and performance training. Combining laboratory-grade measurement accuracy with true portability, Athletix Force empowers coaches, physiotherapists, researchers, and sports professionals to evaluate athletic performance wherever training happens.",
+      "clinical_indications": [
+        "Post-operative assessment",
+        "Lower limb recovery",
+        "Neurological rehabilitation",
+        "Functional progress monitoring and balance training",
+        "Sports performance: IMTP, Drop Jump, Quiet Stand, Balance, Countermovement Jump, Rebound Jump, Land & Hold"
+      ],
+      "key_features": [
+        "20+ performance metrics with intelligent analytics, automatic reporting, and cloud athlete management",
+        "1000 Hz sampling frequency, 200 Hz display frequency, ≤0.1% accuracy, 0–10 kN range",
+        "Bluetooth wireless with up to 10-hour rechargeable battery and carrying case"
+      ],
+      "models": [
+        {
+          "model_name": "T137",
+          "specifications": {
+            "Product": "Portable Force Plates",
+            "Model": "T137",
+            "Plate Size": "610 × 360 × 52 mm",
+            "Weight": "10.5 kg per plate (2 plates)",
+            "Measuring Range": "0–10 kN",
+            "Measuring Accuracy": "≤ 0.1%",
+            "Material": "Aluminum Alloy",
+            "Display Frequency": "200 Hz",
+            "Sampling Frequency": "1000 Hz",
+            "Battery": "Rechargeable Built-in Battery",
+            "Battery Life": "Up to 10 Hours",
+            "Communication": "Bluetooth Wireless",
+            "Power Supply": "110V / 220V",
+            "Carrying Case": "Included"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cryopush",
+      "name": "CRYOPUSH",
+      "aliases": [
+        "CryoPush Pulse",
+        "KRP/MYY"
+      ],
+      "pillar": "Sports & Advanced Wellness",
+      "category": "Portable Cold & Intermittent Pneumatic Compression System",
+      "target_population": "Clinics, Athletic Training Rooms & Home Recovery",
+      "source_pages": [
+        44,
+        45
+      ],
+      "description": "CRYOPUSH is a portable cold compression therapy system that combines intermittent pneumatic compression with cold therapy to help reduce pain and swelling while supporting the recovery process. Designed for convenient use in clinics, athletic training facilities, and at home, the system offers nine preset treatment programs and interchangeable wraps for targeted therapy across different body regions.",
+      "clinical_indications": [
+        "Pain and swelling reduction",
+        "Lymphatic drainage and edema reduction",
+        "Orthopedic clinics and physiotherapy centers",
+        "Athletic training rooms and home recovery"
+      ],
+      "key_features": [
+        "Combines ice-water circulation with programmable intermittent pneumatic pulse compression",
+        "9 preset programs (adjustable pressure and time)",
+        "Ultra-quiet portable design with carry bag; OEM/ODM customizable",
+        "Certifications: CE, FDA 510(k), ISO 13485:2016, MDSAP"
+      ],
+      "wrap_options": {
+        "stated_count_in_specs": 11,
+        "pictured_count": 10,
+        "named_wraps_pictured": [
+          "360° Knee Wrap",
+          "Full Knee Wrap",
+          "Shoulder Wrap",
+          "Back Wrap",
+          "Knee Wrap",
+          "Leg Wrap",
+          "Hand/Wrist Wrap",
+          "Universal Wrap",
+          "Ankle Wrap Pro",
+          "Ankle Wrap"
+        ],
+        "editorial_note": "Page 45 states '11 body-part-specific wraps' / '11 WRAP OPTIONS' while displaying 10 named wrap photos."
+      },
+      "models": [
+        {
+          "model_name": "KRP/MYY",
+          "specifications": {
+            "Part Code": "KRP/MYY",
+            "Input Voltage": "AC 100–240V, 50/60Hz",
+            "Cold Source": "Ice + water, motorized pump",
+            "Compression": "Intermittent pneumatic (pulse)",
+            "Preset Programs": "9 menus (pressure + time)",
+            "Wraps": "11 body-part-specific wraps",
+            "Portability": "Compact, carry bag included",
+            "OEM / ODM": "Logo, colour, packaging, voltage",
+            "Certifications": "CE, FDA 510(k), ISO 13485:2016, MDSAP"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobee_spine",
+      "name": "MOBEE SPINE",
+      "aliases": [
+        "Mobee Spine"
+      ],
+      "pillar": "Spinal Rehabilitation",
+      "category": "Digital Functional Spine Assessment System",
+      "target_population": "Clinical & Preventive Spine Assessment",
+      "source_pages": [
+        48,
+        49
+      ],
+      "description": "Mobee Spine is a digital functional spine assessment system designed to measure, visualize and evaluate spinal mobility and movement. Using a compact handheld sensor and intelligent software, it provides objective data on functional movement across different regions of the spine, supporting clinical assessment, preventive screening and progress monitoring.",
+      "clinical_indications": [
+        "Orthopaedic assessment",
+        "Neurological rehabilitation",
+        "Preventive spine screening",
+        "Sports medicine",
+        "Musculoskeletal rehabilitation",
+        "Mobility & posture assessment and progress monitoring"
+      ],
+      "key_features": [
+        "Compact handheld sensor with visual software analysis",
+        "Multi-plane analysis (flexion & extension, lateral bending) and regional spine assessment",
+        "3D spine visualization, custom analysis protocols, custom result reports, and exercise recommendations"
+      ],
+      "models": [
+        {
+          "model_name": "MOBEE SPINE",
+          "specifications": {
+            "Hardware": "Compact handheld sensor",
+            "Analysis Capabilities": "Multi-plane analysis, Regional spine assessment, 3D visualization",
+            "Outputs": "Custom result reports, Progress tracking, Exercise recommendations"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kinetrac_davinci",
+      "name": "KINETRAC DAVINCI",
+      "aliases": [
+        "Kinetrac DAVINCI",
+        "DAVINCI"
+      ],
+      "pillar": "Spinal Rehabilitation",
+      "category": "Spinal Decompression & Lordotic Traction System",
+      "target_population": "Clinical Spine Patients (under doctor's prescription)",
+      "source_pages": [
+        50,
+        51,
+        52,
+        53
+      ],
+      "description": "Kinetrac DAVINCI is an advanced spinal decompression and rehabilitation system designed to deliver controlled traction while accommodating the natural curvature of the human spine. Combining dynamic distraction technology with targeted lumbar and cervical movements, including flexion, extension, and rotation, the system enables precise, adjustable spinal decompression to support musculoskeletal rehabilitation and spine therapy.",
+      "clinical_indications": [
+        "Intervertebral disc herniation (lumbar & cervical)",
+        "Spinal canal stenosis",
+        "Lumbar and cervical spinal pain",
+        "Spinal malalignment syndrome",
+        "Psoas muscle shortening",
+        "Cervical curve (C-curve) restoration"
+      ],
+      "key_features": [
+        "Curved, lordotic TWTL traction following the S-shape of the human spine",
+        "4 therapy modules: Intelligent Target Lordotic Decompression, Psoas Extension Dynamics (0° to -20°), 3D Axial Rotation Decompression (lumbar twist 0° to -20° on spinal axis), 3D Cervical Restoration System (+5° to -15° flex/ext, ±15° twist)",
+        "Smart auto-locking leg adjustment and integrated touchscreen control",
+        "Validated in peer-reviewed literature including Elsevier (2014)"
+      ],
+      "clinical_evidence": {
+        "study_title": "Biomechanical analysis of two-step traction therapy in the lumbar spine (Elsevier, 2014)",
+        "metric": "Intradiscal Pressure (IDP) in mmHg (negative values indicate greater decompression)",
+        "summary": "TWTL traction recorded lower intradiscal pressure at every lumbar level from L1 to S1 compared with linear traction.",
+        "twtl_tr_vs_linear_tr_idp_mmhg": [
+          {
+            "disc_level": "L1-L2",
+            "step_a_linear_tr": -2208,
+            "step_b_twtl": -2435,
+            "difference_b_minus_a": -227
+          },
+          {
+            "disc_level": "L2-L3",
+            "step_a_linear_tr": -2019,
+            "step_b_twtl": -2277,
+            "difference_b_minus_a": -258
+          },
+          {
+            "disc_level": "L3-L4",
+            "step_a_linear_tr": -2019,
+            "step_b_twtl": -2203,
+            "difference_b_minus_a": -183
+          },
+          {
+            "disc_level": "L4-L5",
+            "step_a_linear_tr": -1903,
+            "step_b_twtl": -2620,
+            "difference_b_minus_a": -717
+          },
+          {
+            "disc_level": "L5-S1",
+            "step_a_linear_tr": -1221,
+            "step_b_twtl": -1981,
+            "difference_b_minus_a": -760
+          }
+        ]
+      },
+      "models": [
+        {
+          "model_name": "Kinetrac DAVINCI",
+          "specifications": {
+            "Device Type": "Spinal Decompression & Traction System",
+            "Lumbar Traction": "Target Lordosis Decompression",
+            "Lumbar Twist": "0° ~ –20° (on the spinal axis)",
+            "Hip Flexion / Extension": "0° ~ –20°",
+            "Cervical Flexion / Extension": "+5° ~ –15°",
+            "Cervical Twist": "0° ~ ±15°",
+            "Traction Control": "Dynamic Distraction",
+            "Leg Adjustment": "Smart Auto-Locking",
+            "Interface": "Integrated Touchscreen Control",
+            "Manufacturer": "HANMED Co., Ltd., Korea"
+          }
+        }
+      ]
+    },
+    {
+      "id": "icaros_health",
+      "name": "ICAROS HEALTH",
+      "aliases": [
+        "ICAROS Health"
+      ],
+      "pillar": "Spinal Rehabilitation",
+      "category": "Interactive VR Core, Back & Upper-Body Rehabilitation System",
+      "target_population": "People with physical limitations and rehabilitation users",
+      "source_pages": [
+        54,
+        55
+      ],
+      "description": "ICAROS Health is an advanced, interactive rehabilitation and training system that combines physical movement with virtual reality-based exercises to support functional recovery and overall physical performance. Designed to engage the core, back, and upper-body muscles, the system enables balance, coordination, and stability training through immersive exercise experiences. It supports musculoskeletal rehabilitation, core strengthening, and functional movement training in clinical and wellness settings.",
+      "clinical_indications": [
+        "Balance and coordination training",
+        "Core and trunk strengthening",
+        "Shoulder and upper-body activation",
+        "Lower-back pain rehabilitation",
+        "Hip joint remobilization",
+        "Functional training for people with physical limitations"
+      ],
+      "key_features": [
+        "Combines controlled physical movement with virtual reality visual feedback",
+        "Powered by ICAROS NEXT software training environment",
+        "Certified Class I medical device under EU MDR 2017/745"
+      ],
+      "models": [
+        {
+          "model_name": "ICAROS Health",
+          "specifications": {
+            "Product Name": "ICAROS Health",
+            "System Type": "Interactive training and therapy system",
+            "Training Focus": "Balance, coordination and core stability",
+            "Body Areas": "Core, back, shoulder and upper body",
+            "Software": "ICAROS NEXT",
+            "User Profile": "People with physical limitations and rehabilitation users",
+            "Regulatory Status": "Class I medical device (EU MDR 2017/745)",
+            "Application Use": "Rehabilitation, prevention and performance",
+            "Clinical Use": "Pain management & Rehabilitation"
+          }
+        }
+      ]
+    }
+  ]
+}

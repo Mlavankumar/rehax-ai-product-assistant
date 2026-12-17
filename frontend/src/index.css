@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --color-rehax-dark: #03141A;
+  --color-rehax-navy: #0E2431;
+  --color-rehax-teal: #0D6E7E;
+  --color-rehax-cyan: #4ECDC4;
+  --color-rehax-aqua: #9CE6F0;
+  --color-rehax-surface: #F2F8F9;
+  --color-rehax-badge: #E6F6F8;
+  --color-rehax-slate: #556673;
+  --color-rehax-border: #E2EEF0;
+
+  --font-heading: "Montserrat", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-base: "Inter", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  --font-heading: "Montserrat", sans-serif;
+  --font-base: "Inter", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-base);
+    font-size: 16px;
+    line-height: 1.55;
+    background-color: #F2F8F9;
+    color: #0E2431;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+  }
+}
+
+.rehax-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+.rehax-section-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.625rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.rehax-card-h3 {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.24;
+}
+
+.rehax-eyebrow {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0D6E7E;
+}
+
+.rehax-chat-body {
+  font-family: var(--font-base);
+  font-size: 1.03125rem;
+  line-height: 1.62;
+}
+
+.rehax-desc-text {
+  font-family: var(--font-base);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.rehax-btn-chip {
+  font-family: var(--font-base);
+  font-size: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
+  font-weight: 500;
+}
+
+.rehax-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.rehax-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.rehax-scroll::-webkit-scrollbar-thumb {
+  background: #c7dfe3;
+  border-radius: 9999px;
+}
+
+.rehax-scroll::-webkit-scrollbar-thumb:hover {
+  background: #0D6E7E;
+}
