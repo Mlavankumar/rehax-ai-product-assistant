@@ -7,7 +7,7 @@ import logging
 import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Optional
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -63,6 +63,10 @@ app.add_middleware(
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, description="User query text.")
     history: list[dict[str, Any]] = Field(default_factory=list, description="Prior conversation turns.")
+    page_context: Optional[dict[str, Any]] = Field(
+        default=None,
+        description="Optional metadata describing which ReHAX webpage/product the visitor is currently viewing.",
+    )
 
 
 class EnquiryRequest(BaseModel):
@@ -110,7 +114,11 @@ def chat_endpoint(payload: ChatRequest) -> dict[str, Any]:
                 detail="ChromaDB index is empty. Run backend/scripts/ingest_chroma.py first.",
             )
 
-    return generate_chat_response(payload.message, payload.history)
+    return generate_chat_response(
+        payload.message,
+        payload.history,
+        page_context=payload.page_context,
+    )
 
 
 @app.post("/api/enquiry")

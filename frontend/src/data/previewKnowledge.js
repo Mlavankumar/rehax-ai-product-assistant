@@ -16,7 +16,7 @@ export const REHAX_CONTACT = {
     'Shed-A, Sy No 534/P Kistapur Village, Kistapur, Hyderabad, Medchal-Malkajgiri, Telangana, 501401',
 };
 
-const EXPLICIT_CONTACT_INTENT_RE = /\b(?:contacts?|talk\s+to|speak\s+(?:to|with)|chat\s+with|connect|reach|team|people|staff|representatives?|sales|phone|calls?|callbacks?|emails?|mail|address|office|location|price|pricing|costs?|how\s+much|budget|quotes?|quotations?|demos?|demonstrations?|visits?|buy|purchase|orders?|enquir(?:y|ies)|inquir(?:y|ies)|schedule)\b/i;
+const EXPLICIT_CONTACT_INTENT_RE = /\b(?:contacts?|talk\s+to|speak\s+(?:to|with)|chat\s+with|connect\s+(?:with|to\s+the\s+team|me)|reach\s+(?:out|you|rehax|the\s+team)|team|people|staff|human|rep|sales|representatives?|phone|calls?|callbacks?|whatsapp|emails?|mail|address|office|location|price|pricing|costs?|how\s+much|budget|quotes?|quotations?|demos?|demonstrations?|trials?|walkthroughs?|visits?|buy|purchase|orders?|enquir(?:y|ies)|inquir(?:y|ies)|schedule)\b/i;
 
 export function hasExplicitContactIntent(message) {
   if (!message) return false;
@@ -351,3 +351,259 @@ export const PREVIEW_PRODUCTS = [
     indications: ['Lower-back pain rehabilitation', 'Core & trunk strengthening', 'Balance & coordination'],
   },
 ];
+
+const ENTRY_PILLAR_FOLLOWUPS = [
+  'Explore Neuro Rehabilitation systems',
+  'Explore Sports & Wellness systems',
+  'Explore Spinal Rehabilitation systems',
+];
+
+const PILLAR_FOLLOWUPS = {
+  'Neuro Rehabilitation': [
+    'Compare REVA and SUPA trainers',
+    'Explore Zevya ceiling support systems',
+    'Compare RoboWalker and RoboMill gait',
+    'Explore pediatric robotic gait exoskeletons',
+    'Compare MagRex-P and MagRex-T',
+  ],
+  'Sports & Advanced Wellness': [
+    'Compare LEVA PRO and LEVA FROUDE',
+    'Athletix Force T137 specifications',
+    'CryoPush Pulse wraps and features',
+    'VHCPX cardiopulmonary testing features',
+  ],
+  'Spinal Rehabilitation': [
+    'Kinetrac DAVINCI TWTL traction benefits',
+    'MOBEE SPINE 3D assessment features',
+    'ICAROS HEALTH core & back rehab',
+    'How ReHAX spinal systems work together',
+  ],
+};
+
+const DISPLAY_NAMES = {
+  reva: 'REVA',
+  supa: 'SUPA',
+  zevya: 'Zevya',
+  robowalker: 'RoboWalker',
+  robomill: 'RoboMill',
+  robomill_kids: 'ROBOMILL KIDS',
+  robokid: 'RoboKid',
+  mova: 'MOVA',
+  stand_ez: 'Stand-EZ',
+  ergo: 'Ergo',
+  mag_rex_p: 'MagRex-P',
+  mag_rex_t: 'MagRex-T',
+  vhcpx: 'VHCPX',
+  leva: 'LEVA',
+  athletix_force: 'Athletix Force',
+  cryopush: 'CryoPush',
+  mobee_spine: 'MOBEE SPINE',
+  kinetrac_davinci: 'Kinetrac DAVINCI',
+  icaros_health: 'ICAROS HEALTH',
+};
+
+const STOPWORDS = new Set([
+  'a', 'an', 'and', 'are', 'about', 'can', 'do', 'does', 'explain', 'explore',
+  'for', 'how', 'i', 'in', 'is', 'it', 'its', 'me', 'of', 'on', 'or', 'tell',
+  'the', 'to', 'what', 'which', 'who', 'with', 'systems', 'system', 'rehabilitation',
+]);
+
+const SUBTOPIC_PATTERNS = [
+  ['indications', /\b(?:indications?|who\s+needs|patients?|conditions?|candidates?|use\s+cases?)\b/i],
+  ['modes', /\b(?:modes?|protocols?|programs?|passive|active|isokinetic|assisting)\b/i],
+  ['safety', /\b(?:safety|protections?|spasm|emergency|overspeed|fall)\b/i],
+  ['setup', /\b(?:bedside|supine|icu|setup|power|voltage|battery|weight|dimensions?|track|space)\b/i],
+  ['specs', /\b(?:specs?|specifications?|speed|resistance|range|limit|capacity|height|accuracy|sensors?|frequency)\b/i],
+  ['models', /\b(?:models?|variants?|difference|compare|versus|vs)\b/i],
+  ['biofeedback', /\b(?:games?|symmetry|biofeedback|display|software|report)\b/i],
+  ['mechanism', /\b(?:how\s+does|work|features?|benefits?|evidence|idp|twtl|mechanism)\b/i],
+];
+
+function coreTokens(text) {
+  const words = String(text || '').toLowerCase().match(/[a-z0-9]+/g) || [];
+  return new Set(words.filter((w) => !STOPWORDS.has(w) && w.length > 1));
+}
+
+function extractSubtopics(text) {
+  const tags = new Set();
+  for (const [tag, pat] of SUBTOPIC_PATTERNS) {
+    if (pat.test(String(text || ''))) tags.add(tag);
+  }
+  return tags;
+}
+
+function detectPillarName(text) {
+  const s = String(text || '');
+  if (/\bneuro(?:logical)?(?:\s+rehab(?:ilitation)?)?\b/i.test(s)) return 'Neuro Rehabilitation';
+  if (/\b(?:sports(?:\s*&\s*(?:advanced\s+)?wellness|\s+rehab(?:ilitation)?)?|advanced\s+wellness)\b/i.test(s)) {
+    return 'Sports & Advanced Wellness';
+  }
+  if (/\bspinal(?:\s+rehab(?:ilitation)?)?\b|\bspine\s+rehab\b/i.test(s)) return 'Spinal Rehabilitation';
+  return null;
+}
+
+function isRepeatedFollowUp(candidate, askedTexts, scopedAskedTexts = [], ignoreTokens = new Set()) {
+  const candNorm = candidate.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const candToks = new Set([...coreTokens(candidate)].filter((t) => !ignoreTokens.has(t)));
+  const candTags = extractSubtopics(candidate);
+
+  for (const prev of askedTexts) {
+    const prevNorm = String(prev || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    if (!prevNorm) continue;
+    if (candNorm === prevNorm) return true;
+    const prevToks = new Set([...coreTokens(prev)].filter((t) => !ignoreTokens.has(t)));
+    if (candToks.size > 0 && prevToks.size > 0) {
+      let common = 0;
+      for (const t of candToks) {
+        if (prevToks.has(t)) common += 1;
+      }
+      if (common / Math.max(1, Math.min(candToks.size, prevToks.size)) >= 0.8) return true;
+    }
+  }
+
+  if (candTags.size > 0 && scopedAskedTexts.length > 0) {
+    for (const prev of scopedAskedTexts) {
+      const prevTags = extractSubtopics(prev);
+      for (const tag of candTags) {
+        if (prevTags.has(tag)) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function buildSingleProductFollowUps(prod) {
+  const name = DISPLAY_NAMES[prod.id] || prod.name;
+  const specBlob = Object.entries(prod.specs || {})
+    .map(([k, v]) => `${k} ${v}`)
+    .join(' ')
+    .toLowerCase();
+  const fullBlob = `${specBlob} ${(prod.description || '').toLowerCase()}`;
+
+  const pool = [`Who needs ${name}?`];
+  if (/\b(?:mode|protocol|program)\b/.test(fullBlob)) {
+    pool.push(`${name} training modes & protocols`);
+  }
+  if (/\b(?:spasm|safety|protection|fall|overspeed|emergency)\b/.test(fullBlob)) {
+    pool.push(`${name} safety & protection features`);
+  }
+  if (/\b(?:bedside|supine|icu|over-bed)\b/.test(fullBlob)) {
+    pool.push(`${name} bedside & ICU positioning`);
+  }
+  pool.push(`${name} technical specifications`);
+  if (/\b(?:power|voltage|battery|weight|dimension|height)\b/.test(specBlob)) {
+    pool.push(`${name} power, weight & dimensions`);
+  }
+  if (/\b(?:game|symmetry|display|feedback|software|report)\b/.test(fullBlob)) {
+    pool.push(`${name} biofeedback & symmetry tracking`);
+  }
+  pool.push(`How does ${name} work?`);
+  return pool;
+}
+
+export function buildPreviewFollowUps({
+  message = '',
+  history = [],
+  scope = 'overview',
+  activeProducts = [],
+  activeModels = [],
+  activePillar = null,
+}) {
+  const askedTexts = [
+    ...history
+      .filter((m) => m && m.role === 'user' && m.content)
+      .map((m) => String(m.content).trim()),
+  ];
+  if (String(message).trim()) askedTexts.push(String(message).trim());
+
+  if (scope === 'off_topic') {
+    return [...ENTRY_PILLAR_FOLLOWUPS];
+  }
+
+  if (scope === 'overview') {
+    const askedPillars = new Set(askedTexts.map(detectPillarName).filter(Boolean));
+    const list = ENTRY_PILLAR_FOLLOWUPS.filter((q) => !askedPillars.has(detectPillarName(q)));
+    for (const [pill, deep] of Object.entries(PILLAR_FOLLOWUPS)) {
+      if (list.length >= 3) break;
+      if (!askedPillars.has(pill) && deep[0]) list.push(deep[0]);
+    }
+    for (const deep of Object.values(PILLAR_FOLLOWUPS)) {
+      for (const q of deep) {
+        if (list.length >= 3) break;
+        if (!list.includes(q) && !isRepeatedFollowUp(q, askedTexts)) list.push(q);
+      }
+    }
+    return list.slice(0, 3);
+  }
+
+  const ignoreTokens = new Set();
+  for (const p of activeProducts) {
+    for (const t of coreTokens(DISPLAY_NAMES[p.id] || p.name)) ignoreTokens.add(t);
+  }
+  for (const m of activeModels) {
+    for (const t of coreTokens(m)) ignoreTokens.add(t);
+  }
+  if (activePillar) {
+    for (const t of coreTokens(activePillar)) ignoreTokens.add(t);
+  }
+
+  const scopedAskedTexts = askedTexts.filter((txt) => {
+    const lower = txt.toLowerCase();
+    if (scope === 'pillar' && activePillar) return detectPillarName(txt) === activePillar;
+    return activeProducts.some(
+      (p) =>
+        lower.includes((DISPLAY_NAMES[p.id] || p.name).toLowerCase()) ||
+        (p.keywords || []).some((kw) => lower.includes(kw))
+    );
+  });
+
+  let pool = [];
+  if (scope === 'single_product' && activeProducts.length >= 1) {
+    pool = buildSingleProductFollowUps(activeProducts[0]);
+  } else if (scope === 'comparison') {
+    if (activeModels.length >= 2) {
+      const m1 = activeModels[0];
+      const m2 = activeModels[1];
+      pool = [
+        `${m1} vs ${m2} sensor differences`,
+        `${m1} vs ${m2} speed & protocols`,
+        `Clinical fit: ${m1} vs ${m2}`,
+        `When to choose ${m1} vs ${m2}?`,
+      ];
+    } else if (activeProducts.length >= 2) {
+      const n1 = DISPLAY_NAMES[activeProducts[0].id] || activeProducts[0].name;
+      const n2 = DISPLAY_NAMES[activeProducts[1].id] || activeProducts[1].name;
+      pool = [
+        `${n1} vs ${n2} clinical use cases`,
+        `${n1} vs ${n2} key tech specs`,
+        `Patient positioning: ${n1} vs ${n2}`,
+        `${n1} vs ${n2} safety & therapy modes`,
+      ];
+    }
+  } else if (scope === 'pillar' && activePillar) {
+    pool = [...(PILLAR_FOLLOWUPS[activePillar] || ENTRY_PILLAR_FOLLOWUPS)];
+  } else {
+    pool = [...ENTRY_PILLAR_FOLLOWUPS];
+  }
+
+  const chosen = [];
+  const chosenTags = new Set();
+  for (const q of pool) {
+    if (chosen.length >= 3) break;
+    if (isRepeatedFollowUp(q, askedTexts, scopedAskedTexts, ignoreTokens)) continue;
+    const tags = extractSubtopics(q);
+    if (scope === 'single_product' && tags.size > 0 && [...tags].every((t) => chosenTags.has(t))) {
+      continue;
+    }
+    chosen.push(q);
+    for (const t of tags) chosenTags.add(t);
+  }
+
+  for (const q of pool) {
+    if (chosen.length >= 3) break;
+    if (!chosen.includes(q) && q.toLowerCase() !== String(message).trim().toLowerCase()) {
+      chosen.push(q);
+    }
+  }
+  return chosen.slice(0, 3);
+}

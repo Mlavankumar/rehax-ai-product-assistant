@@ -3,7 +3,6 @@ import { stripPageCitations } from '../services/chatApi';
 import ContactEnquiryCard from './ContactEnquiryCard';
 import ProductCard from './ProductCard';
 import SuggestedQuestions from './SuggestedQuestions';
-import WhatsAppHandoffCard from './WhatsAppHandoffCard';
 
 function renderInlineFormatting(line) {
   const tokens = line.split(/(\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g);
@@ -76,7 +75,6 @@ export default function ChatMessage({
   onSelectFollowUp,
   onEnquireProduct,
   onPreviewImage,
-  onStartNewChat,
   savedEnquiry = null,
   onEnquirySaved,
 }) {
@@ -132,16 +130,7 @@ export default function ChatMessage({
           />
         )}
 
-        {message.isWhatsAppHandoff && (
-          <WhatsAppHandoffCard
-            discussedProducts={message.discussedProducts || []}
-            summaryText={message.whatsappSummary || ''}
-            onStartNewChat={onStartNewChat}
-          />
-        )}
-
         {isLatest &&
-          !message.isWhatsAppHandoff &&
           Array.isArray(message.followUpQuestions) &&
           message.followUpQuestions.length > 0 && (
             <SuggestedQuestions

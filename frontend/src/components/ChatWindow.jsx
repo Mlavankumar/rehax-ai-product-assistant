@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { Maximize2, Minimize2, Minus, RotateCcw } from 'lucide-react';
+import { Maximize2, Minimize2, Minus, RotateCcw, X } from 'lucide-react';
 import { STARTER_PROMPTS } from '../data/previewKnowledge';
 import ChatInput from './ChatInput';
 import ChatMessage from './ChatMessage';
@@ -10,12 +10,14 @@ export default function ChatWindow({
   inputText,
   onInputChange,
   isLoading,
-  isHandedOff,
   onSend,
   onReset,
   onPreviewImage,
   enquiryMap = {},
   onEnquirySaved,
+  pageSwitchNotice = null,
+  onShowPageGuide,
+  onDismissPageNotice,
   isFloating = false,
   isDesktop = true,
   isExpanded = false,
@@ -41,7 +43,8 @@ export default function ChatWindow({
     onSend?.(`Request a quote and team callback for ${productName}`);
   };
 
-  const showStarterPrompts = messages.length === 1 && !isHandedOff;
+  const showStarterPrompts =
+    messages.length === 1 && !(messages[0]?.followUpQuestions?.length > 0);
   const canDragHeader = Boolean(isFloating && isDesktop && onHeaderPointerDown);
 
   return (
@@ -84,7 +87,12 @@ export default function ChatWindow({
             <h2 className="font-heading text-base font-bold leading-tight tracking-tight text-white">
               Riya
             </h2>
-            <p className="truncate text-xs text-rehax-aqua/90">ReHAX Product Specialist</p>
+            <p
+              title="ReHAX Product Specialist · Team available on request"
+              className="truncate text-xs text-rehax-aqua/90"
+            >
+              ReHAX Product Specialist · Team available on request
+            </p>
           </div>
         </div>
 
@@ -96,9 +104,7 @@ export default function ChatWindow({
             className="rehax-btn-chip inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-white transition-colors hover:bg-white/20 cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">
-              {isHandedOff ? 'Start New Chat' : 'New Chat'}
-            </span>
+            <span className="hidden sm:inline">New Chat</span>
           </button>
 
           {isFloating && isDesktop && onToggleExpand && (
@@ -127,6 +133,35 @@ export default function ChatWindow({
         </div>
       </header>
 
+      {/* Mid-Chat Page Switch Banner (non-blocking, preserves conversation) */}
+      {pageSwitchNotice && (
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[#E2EEF0] bg-[#E6F6F8]/80 px-4 py-2 text-xs text-rehax-navy">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-rehax-teal" />
+            <span className="truncate font-medium">
+              Now viewing <strong className="text-rehax-teal">{pageSwitchNotice.label}</strong> page
+            </span>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onShowPageGuide}
+              className="rounded-full bg-rehax-teal px-3 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-rehax-navy cursor-pointer"
+            >
+              Show {pageSwitchNotice.label} guide
+            </button>
+            <button
+              type="button"
+              onClick={onDismissPageNotice}
+              aria-label="Dismiss page notice"
+              className="inline-flex h-6 w-6 items-center justify-center rounded-full text-rehax-slate transition-colors hover:bg-white hover:text-rehax-navy cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Scrollable Message Feed */}
       <div
         ref={feedRef}
@@ -141,7 +176,6 @@ export default function ChatWindow({
             onSelectFollowUp={onSend}
             onEnquireProduct={handleEnquireProduct}
             onPreviewImage={onPreviewImage}
-            onStartNewChat={onReset}
             savedEnquiry={enquiryMap[msg.id] || null}
             onEnquirySaved={(val) => onEnquirySaved?.(msg.id, val)}
           />
@@ -178,13 +212,11 @@ export default function ChatWindow({
         onChange={onInputChange}
         onSend={onSend}
         compact={!isWideInput}
-        disabled={isLoading || isHandedOff}
+        disabled={isLoading}
         placeholder={
-          isHandedOff
-            ? 'Continue your conversation on WhatsApp above...'
-            : isWideInput
-              ? 'Message Riya about products, specs, or setup...'
-              : 'Message Riya...'
+          isWideInput
+            ? 'Message Riya about products, specs, or setup...'
+            : 'Message Riya...'
         }
       />
     </section>

@@ -3,6 +3,7 @@ import {
   Activity,
   ArrowRight,
   ChevronDown,
+  Eye,
   LayoutGrid,
   Maximize2,
   MessageSquare,
@@ -11,13 +12,15 @@ import {
 import { PREVIEW_PRODUCTS, REHAX_CONTACT } from '../data/previewKnowledge';
 import { getCanonicalProductKey, getProductImage } from '../data/productImages';
 import { checkBackendHealth, sendChatMessage } from '../services/chatApi';
+import {
+  buildApiPageContext,
+  buildPageOpeningMessage,
+  getPageSimulatorOptions,
+  resolvePageContext,
+  resolvePageContextByKey,
+} from '../utils/pageContext';
 import ChatWindow from './ChatWindow';
 import ImageLightboxModal from './ImageLightboxModal';
-
-// Number of completed user turns before transitioning to WhatsApp handoff on the next message
-const WHATSAPP_HANDOFF_AFTER = 3;
-// Number of completed exchanges before showing a standalone contact follow-up if not yet shown
-const CONTACT_CARD_AFTER_EXCHANGES = 3;
 
 const PILLAR_FILTERS = [
   { id: 'all', label: `All (${PREVIEW_PRODUCTS.length})` },
@@ -92,26 +95,29 @@ function resolveFloatingRect({ size, pos, isExpanded, vw, vh }) {
   return { left, top, width, height, maxW, maxH, minW, minH };
 }
 
-function createWelcomeMessage() {
-  return {
-    id: 'welcome',
-    role: 'assistant',
-    content:
-      "Hi, I'm Riya from the ReHAX team. Whether you're exploring neurological, sports, or spinal rehabilitation solutions, I'd be happy to help you find the right equipment and share specifications.",
-    products: [],
-    showContactCard: false,
-    followUpQuestions: [],
-  };
-}
+function collectDiscussedProducts(messages, latestUserText, responseProducts = []) {
+  const seenKeys = new Set();
+  const names = [];
 
-function collectDiscussedProducts(messages, latestUserText) {
-  const names = new Set();
+  const addProductName = (rawName) => {
+    const clean = String(rawName || '').trim();
+    if (!clean) return;
+    const key = getCanonicalProductKey(clean) || clean.toLowerCase();
+    if (seenKeys.has(key)) return;
+    seenKeys.add(key);
+    names.push(clean);
+  };
+
   for (const m of messages) {
     if (Array.isArray(m.products)) {
       for (const p of m.products) {
-        if (p?.name) names.add(p.name);
+        if (p?.name) addProductName(p.name);
       }
     }
+  }
+
+  for (const p of responseProducts || []) {
+    if (p?.name) addProductName(p.name);
   }
 
   const allUserText = [
@@ -122,20 +128,30 @@ function collectDiscussedProducts(messages, latestUserText) {
     .toLowerCase();
 
   for (const prod of PREVIEW_PRODUCTS) {
-    if (
-      allUserText.includes(prod.name.toLowerCase()) ||
-      prod.keywords.some((kw) => allUserText.includes(kw))
-    ) {
-      names.add(prod.name);
+    const pLower = prod.name.toLowerCase();
+    if (allUserText.includes(pLower)) {
+      addProductName(prod.name);
     }
   }
-  return Array.from(names).slice(0, 4);
+
+  return names.slice(0, 5);
 }
 
-export default function RehaxShowcaseWrapper() {
+export default function RehaxShowcaseWrapper({ initialPageContext = null }) {
+  const initialResolvedCtx = useMemo(
+    () => resolvePageContext({ initialPageContext }),
+    [initialPageContext]
+  );
+
   const [layoutMode, setLayoutMode] = useState('floating'); // 'split' | 'floating'
-  const [activeNav, setActiveNav] = useState('Home');
-  const [activePillar, setActivePillar] = useState('all');
+  const [currentPageContext, setCurrentPageContext] = useState(initialResolvedCtx);
+  const [pageSwitchNotice, setPageSwitchNotice] = useState(null);
+  const [activeNav, setActiveNav] = useState(
+    initialResolvedCtx.type === 'home' ? 'Home' : 'Solutions'
+  );
+  const [activePillar, setActivePillar] = useState(
+    initialResolvedCtx.type === 'home' ? 'all' : initialResolvedCtx.pillar || 'all'
+  );
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [isFloatingOpen, setIsFloatingOpen] = useState(true);
   const [brokenImages, setBrokenImages] = useState({});
@@ -153,16 +169,16 @@ export default function RehaxShowcaseWrapper() {
   const [isInteracting, setIsInteracting] = useState(false);
 
   // Lifted conversation state (in React state only — preserved across Split View <-> Floating Widget)
-  const [messages, setMessages] = useState([createWelcomeMessage()]);
+  const [messages, setMessages] = useState(() => [buildPageOpeningMessage(initialResolvedCtx)]);
   const [inputText, setInputText] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [isHandedOff, setIsHandedOff] = useState(false);
-  const [hasShownContactCard, setHasShownContactCard] = useState(false);
   const [enquiryMap, setEnquiryMap] = useState({});
-  const shownProductKeysRef = useRef(new Set());
-  const hasShownContactCardRef = useRef(false);
-  const autoContactTimerRef = useRef(null);
+  const shownProductKeysRef = useRef(
+    new Set(initialResolvedCtx.type === 'product' ? [initialResolvedCtx.productId] : [])
+  );
   const pointerCleanupRef = useRef(null);
+
+  const pageSimulatorGroups = useMemo(() => getPageSimulatorOptions(), []);
 
   const ecosystemRef = useRef(null);
 
@@ -181,9 +197,6 @@ export default function RehaxShowcaseWrapper() {
   useEffect(() => {
     return () => {
       pointerCleanupRef.current?.();
-      if (autoContactTimerRef.current) {
-        clearTimeout(autoContactTimerRef.current);
-      }
     };
   }, []);
 
@@ -336,44 +349,62 @@ export default function RehaxShowcaseWrapper() {
   }, [activePillar]);
 
   const handleResetChat = useCallback(() => {
-    if (autoContactTimerRef.current) {
-      clearTimeout(autoContactTimerRef.current);
-      autoContactTimerRef.current = null;
-    }
-    setMessages([createWelcomeMessage()]);
+    setMessages([buildPageOpeningMessage(currentPageContext)]);
+    setPageSwitchNotice(null);
     setInputText('');
     setIsLoading(false);
-    setIsHandedOff(false);
-    setHasShownContactCard(false);
-    hasShownContactCardRef.current = false;
     setEnquiryMap({});
-    shownProductKeysRef.current = new Set();
-  }, []);
+    shownProductKeysRef.current = new Set(
+      currentPageContext.type === 'product' ? [currentPageContext.productId] : []
+    );
+  }, [currentPageContext]);
+
+  const handleSimulatePage = useCallback(
+    (targetKey) => {
+      const nextCtx = resolvePageContextByKey(targetKey);
+      if (typeof window !== 'undefined' && window.history?.replaceState) {
+        window.history.replaceState(null, '', nextCtx.urlPath);
+      }
+
+      setCurrentPageContext(nextCtx);
+      setActiveNav(nextCtx.type === 'home' ? 'Home' : 'Solutions');
+      setActivePillar(nextCtx.type === 'home' ? 'all' : nextCtx.pillar || 'all');
+      setSolutionsOpen(false);
+
+      const hasUserMessages = messages.some((m) => m.role === 'user');
+      if (!hasUserMessages) {
+        setMessages([buildPageOpeningMessage(nextCtx)]);
+        shownProductKeysRef.current = new Set(
+          nextCtx.type === 'product' ? [nextCtx.productId] : []
+        );
+        setPageSwitchNotice(null);
+      } else if (nextCtx.key !== currentPageContext.key) {
+        setPageSwitchNotice(nextCtx);
+      }
+    },
+    [messages, currentPageContext.key]
+  );
+
+  const handleShowPageGuide = useCallback(() => {
+    if (!pageSwitchNotice) return;
+    const isDup =
+      pageSwitchNotice.type === 'product' &&
+      shownProductKeysRef.current.has(pageSwitchNotice.productId);
+    if (pageSwitchNotice.type === 'product') {
+      shownProductKeysRef.current.add(pageSwitchNotice.productId);
+    }
+    const introMsg = buildPageOpeningMessage(pageSwitchNotice, {
+      asMidChatIntro: true,
+      omitDuplicateProductCard: isDup,
+    });
+    setMessages((prev) => [...prev, introMsg]);
+    setPageSwitchNotice(null);
+  }, [pageSwitchNotice]);
 
   const handleSendChat = useCallback(
-    async (rawText, options = {}) => {
+    async (rawText) => {
       const text = (rawText || '').trim();
       if (!text || isLoading) return;
-
-      const baseMessages = options.forceFresh ? [createWelcomeMessage()] : messages;
-      const priorUserTurns = baseMessages.filter(
-        (m) => m.role === 'user' && !m.isAutoContactPrompt
-      ).length;
-
-      if (autoContactTimerRef.current) {
-        clearTimeout(autoContactTimerRef.current);
-        autoContactTimerRef.current = null;
-      }
-
-      if (options.forceFresh) {
-        shownProductKeysRef.current = new Set();
-        setEnquiryMap({});
-        setIsHandedOff(false);
-        setHasShownContactCard(false);
-        hasShownContactCardRef.current = false;
-      } else if (isHandedOff) {
-        return;
-      }
 
       const userMsg = {
         id: `user-${Date.now()}`,
@@ -382,37 +413,18 @@ export default function RehaxShowcaseWrapper() {
       };
       setInputText('');
 
-      if (!options.forceFresh && priorUserTurns >= WHATSAPP_HANDOFF_AFTER) {
-        const discussed = collectDiscussedProducts(baseMessages, text);
-        const topicSummary =
-          discussed.length > 0 ? discussed.join(', ') : `"${text.slice(0, 90)}"`;
-
-        const handoffMsg = {
-          id: `handoff-${Date.now()}`,
-          role: 'assistant',
-          content:
-            "Thanks for sharing those details! Rather than keeping you waiting in chat, let's connect you straight with our ReHAX team on WhatsApp so we can share exact configuration options and pricing.",
-          products: [],
-          showContactCard: false,
-          isWhatsAppHandoff: true,
-          discussedProducts: discussed,
-          whatsappSummary: topicSummary,
-          followUpQuestions: [],
-        };
-
-        setMessages([...baseMessages, userMsg, handoffMsg]);
-        setIsHandedOff(true);
-        return;
-      }
-
-      const historyPayload = baseMessages
-        .filter((m) => m.id !== 'welcome' && !m.isAutoContactPrompt)
+      const historyPayload = messages
+        .filter((m) => !m.id.startsWith('welcome-') && !m.id.startsWith('page-guide-') && m.id !== 'welcome')
         .map((m) => ({ role: m.role, content: m.content }));
 
-      setMessages([...baseMessages, userMsg]);
+      setMessages((prev) => [...prev, userMsg]);
       setIsLoading(true);
 
-      const res = await sendChatMessage(text, historyPayload);
+      const res = await sendChatMessage(
+        text,
+        historyPayload,
+        buildApiPageContext(currentPageContext)
+      );
 
       // Deduplicate recommended products against cards already shown in this session
       const freshProducts = [];
@@ -425,67 +437,32 @@ export default function RehaxShowcaseWrapper() {
         freshProducts.push(prod);
       }
 
-      const inlineContactShown = Boolean(res.showContactCard);
-      if (inlineContactShown) {
-        if (autoContactTimerRef.current) {
-          clearTimeout(autoContactTimerRef.current);
-          autoContactTimerRef.current = null;
-        }
-        hasShownContactCardRef.current = true;
-        setHasShownContactCard(true);
-      }
+      const showContact = Boolean(res.showContactCard);
+      const discussedLabel = showContact
+        ? collectDiscussedProducts(messages, text, res.products).join(', ')
+        : '';
 
       const assistantMsg = {
         id: `assistant-${Date.now()}`,
         role: 'assistant',
         content: res.reply,
         products: freshProducts,
-        showContactCard: inlineContactShown,
-        prefilledProduct: res.prefilledProduct || '',
+        showContactCard: showContact,
+        prefilledProduct: res.prefilledProduct || discussedLabel,
         followUpQuestions: res.followUpQuestions,
       };
 
       setMessages((prev) => [...prev, assistantMsg]);
       setIsLoading(false);
-
-      const completedExchanges = priorUserTurns + 1;
-      const shouldScheduleAutoContact =
-        !inlineContactShown &&
-        completedExchanges === CONTACT_CARD_AFTER_EXCHANGES &&
-        !hasShownContactCard &&
-        !hasShownContactCardRef.current;
-
-      if (shouldScheduleAutoContact) {
-        autoContactTimerRef.current = setTimeout(() => {
-          autoContactTimerRef.current = null;
-          if (hasShownContactCardRef.current) return;
-          hasShownContactCardRef.current = true;
-          setHasShownContactCard(true);
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: `auto-contact-${Date.now()}`,
-              role: 'assistant',
-              content:
-                "Whenever you're ready to discuss configurations, pricing, or a facility walkthrough, feel free to reach out to our team directly.",
-              products: [],
-              showContactCard: true,
-              isAutoContactPrompt: true,
-              prefilledProduct: '',
-              followUpQuestions: [],
-            },
-          ]);
-        }, 700);
-      }
     },
-    [isLoading, isHandedOff, hasShownContactCard, messages]
+    [isLoading, messages, currentPageContext]
   );
 
   const triggerRiyaPrompt = (prompt) => {
     if (layoutMode === 'floating') {
       setIsFloatingOpen(true);
     }
-    handleSendChat(prompt, { forceFresh: isHandedOff });
+    handleSendChat(prompt);
   };
 
   const handleNavSolutionPick = (filterId) => {
@@ -577,9 +554,24 @@ export default function RehaxShowcaseWrapper() {
             {product.description}
           </p>
 
-          <div className="mt-auto flex shrink-0 items-center justify-between pt-3 text-[13px] font-semibold text-[#0D6E7E]">
-            <span>Ask Riya</span>
-            <ArrowRight className="h-4 w-4" />
+          <div className="mt-auto flex shrink-0 items-center justify-between gap-2 pt-3 text-[13px] font-semibold text-[#0D6E7E]">
+            <span className="inline-flex items-center gap-1">
+              <span>Ask Riya</span>
+              <ArrowRight className="h-4 w-4" />
+            </span>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleSimulatePage(`product:${product.id}`);
+              }}
+              aria-label={`View ${product.name} page`}
+              title={`Preview ${product.name} page`}
+              className="inline-flex items-center gap-1 rounded-full border border-[#E2EEF0] bg-[#F2F8F9] px-2.5 py-1 text-[11.5px] font-medium text-rehax-navy transition-colors hover:border-rehax-teal hover:bg-rehax-badge hover:text-rehax-teal cursor-pointer"
+            >
+              <Eye className="h-3.5 w-3.5" />
+              <span>View page</span>
+            </button>
           </div>
         </div>
       </article>
@@ -633,6 +625,40 @@ export default function RehaxShowcaseWrapper() {
         })}
       </div>
     </div>
+  );
+
+  const renderPageSimulatorSelect = () => (
+    <label className="inline-flex items-center gap-1.5 text-xs text-rehax-slate">
+      <span className="hidden sm:inline font-medium text-rehax-navy">Preview as page:</span>
+      <select
+        aria-label="Preview as page"
+        value={currentPageContext.key}
+        onChange={(e) => handleSimulatePage(e.target.value)}
+        className="max-w-[180px] rounded-full border border-[#E2EEF0] bg-white px-2.5 py-1 text-xs font-medium text-rehax-navy focus:border-rehax-teal focus:outline-none cursor-pointer"
+      >
+        <optgroup label="General">
+          {pageSimulatorGroups.general.map((item) => (
+            <option key={item.key} value={item.key}>
+              {item.label}
+            </option>
+          ))}
+        </optgroup>
+        <optgroup label="Clinical Pillars">
+          {pageSimulatorGroups.pillars.map((item) => (
+            <option key={item.key} value={item.key}>
+              {item.label}
+            </option>
+          ))}
+        </optgroup>
+        <optgroup label="All 19 Products">
+          {pageSimulatorGroups.products.map((item) => (
+            <option key={item.key} value={item.key}>
+              {item.label}
+            </option>
+          ))}
+        </optgroup>
+      </select>
+    </label>
   );
 
   const navLinkCls = (name) =>
@@ -790,40 +816,45 @@ export default function RehaxShowcaseWrapper() {
                 inputText={inputText}
                 onInputChange={setInputText}
                 isLoading={isLoading}
-                isHandedOff={isHandedOff}
                 onSend={handleSendChat}
                 onReset={handleResetChat}
                 onPreviewImage={setLightboxImage}
                 enquiryMap={enquiryMap}
                 onEnquirySaved={handleEnquirySaved}
+                pageSwitchNotice={pageSwitchNotice}
+                onShowPageGuide={handleShowPageGuide}
+                onDismissPageNotice={() => setPageSwitchNotice(null)}
               />
             </section>
           </div>
 
           {/* Compact Utility Footer Strip (Zero Card Overlap) */}
-          <footer className="flex h-11 shrink-0 items-center justify-between border-t border-[#E2EEF0] bg-white px-5 text-[12.5px] text-[#556673]">
-            <div className="inline-flex rounded-full border border-[#E2EEF0] bg-[#F2F8F9] p-0.5">
-              <button
-                type="button"
-                onClick={() => setLayoutMode('split')}
-                className="inline-flex items-center gap-1.5 rounded-full bg-rehax-teal px-3 py-1 text-xs font-medium text-white transition-colors cursor-pointer"
-              >
-                <LayoutGrid className="h-3.5 w-3.5" />
-                <span>Split View</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setLayoutMode('floating');
-                  setIsFloatingOpen(true);
-                }}
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-rehax-slate transition-colors hover:text-rehax-navy cursor-pointer"
-              >
-                <MessageSquare className="h-3.5 w-3.5" />
-                <span>Floating Widget</span>
-              </button>
+          <footer className="flex h-11 shrink-0 items-center justify-between gap-3 border-t border-[#E2EEF0] bg-white px-5 text-[12.5px] text-[#556673]">
+            <div className="flex items-center gap-3">
+              <div className="inline-flex rounded-full border border-[#E2EEF0] bg-[#F2F8F9] p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setLayoutMode('split')}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-rehax-teal px-3 py-1 text-xs font-medium text-white transition-colors cursor-pointer"
+                >
+                  <LayoutGrid className="h-3.5 w-3.5" />
+                  <span>Split View</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLayoutMode('floating');
+                    setIsFloatingOpen(true);
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-rehax-slate transition-colors hover:text-rehax-navy cursor-pointer"
+                >
+                  <MessageSquare className="h-3.5 w-3.5" />
+                  <span>Floating Widget</span>
+                </button>
+              </div>
+              {renderPageSimulatorSelect()}
             </div>
-            <span className="hidden font-mono text-[12px] text-rehax-teal sm:inline">
+            <span className="hidden font-mono text-[12px] text-rehax-teal md:inline">
               {REHAX_CONTACT.phone} · {REHAX_CONTACT.email}
             </span>
           </footer>
@@ -979,12 +1010,14 @@ export default function RehaxShowcaseWrapper() {
                 inputText={inputText}
                 onInputChange={setInputText}
                 isLoading={isLoading}
-                isHandedOff={isHandedOff}
                 onSend={handleSendChat}
                 onReset={handleResetChat}
                 onPreviewImage={setLightboxImage}
                 enquiryMap={enquiryMap}
                 onEnquirySaved={handleEnquirySaved}
+                pageSwitchNotice={pageSwitchNotice}
+                onShowPageGuide={handleShowPageGuide}
+                onDismissPageNotice={() => setPageSwitchNotice(null)}
                 onCloseFloating={() => setIsFloatingOpen(false)}
               />
             </div>
@@ -1015,28 +1048,33 @@ export default function RehaxShowcaseWrapper() {
         </>
       )}
 
-      {/* Subtle Bottom-Left Demo Mode Switcher (Floating mode only) */}
+      {/* Subtle Bottom-Left Demo Mode & Page Simulator Switcher (Floating mode only) */}
       {layoutMode === 'floating' && (
-        <div className="fixed bottom-4 left-4 z-40 inline-flex rounded-full border border-[#E2EEF0] bg-white/95 p-0.5 shadow-md backdrop-blur">
-          <button
-            type="button"
-            onClick={() => setLayoutMode('split')}
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-rehax-slate transition-colors hover:text-rehax-navy cursor-pointer"
-          >
-            <LayoutGrid className="h-3.5 w-3.5" />
-            <span>Split View</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setLayoutMode('floating');
-              setIsFloatingOpen(true);
-            }}
-            className="inline-flex items-center gap-1.5 rounded-full bg-rehax-teal px-3 py-1 text-xs font-medium text-white transition-colors cursor-pointer"
-          >
-            <MessageSquare className="h-3.5 w-3.5" />
-            <span>Floating Widget</span>
-          </button>
+        <div className="fixed bottom-4 left-4 z-40 flex flex-wrap items-center gap-2">
+          <div className="inline-flex rounded-full border border-[#E2EEF0] bg-white/95 p-0.5 shadow-md backdrop-blur">
+            <button
+              type="button"
+              onClick={() => setLayoutMode('split')}
+              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-rehax-slate transition-colors hover:text-rehax-navy cursor-pointer"
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+              <span>Split View</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setLayoutMode('floating');
+                setIsFloatingOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full bg-rehax-teal px-3 py-1 text-xs font-medium text-white transition-colors cursor-pointer"
+            >
+              <MessageSquare className="h-3.5 w-3.5" />
+              <span>Floating Widget</span>
+            </button>
+          </div>
+          <div className="rounded-full border border-[#E2EEF0] bg-white/95 px-2.5 py-1 shadow-md backdrop-blur">
+            {renderPageSimulatorSelect()}
+          </div>
         </div>
       )}
 
